@@ -1,0 +1,40 @@
+{
+  "gate": "G0",
+  "decision": "pass",
+  "mode": "auto",
+  "reviewer": "auto",
+  "decided_at": "2026-12-14T23:45:12Z",
+  "checks": [
+    {
+      "id": "artifacts_exist",
+      "passed": true,
+      "detail": "3 artifacts present"
+    },
+    {
+      "id": "state_valid",
+      "passed": true,
+      "detail": ".npu/state.json matches the schema and every closed gate has its record"
+    },
+    {
+      "id": "toolchain_lock",
+      "passed": true,
+      "detail": "toolchain.lock OK: python 3.14.4, git found"
+    },
+    {
+      "id": "docs_versioned",
+      "passed": true,
+      "detail": "1 documents have a control table and revision history"
+    }
+  ],
+  "notes": "G0 auto: all 4 automated checks green",
+  "freeze": [],
+  "frozen_hashes": {},
+  "doc_versions": {
+    "docs/program/risk-register.md": "1.0"
+  },
+  "git": {
+    "commit": "43b71c5f88ef8637f5a673e84f90120370cd19c5",
+    "dirty": false
+  },
+  "tag": "npu/lir/G0"
+}

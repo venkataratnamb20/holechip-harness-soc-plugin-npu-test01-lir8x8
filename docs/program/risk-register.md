@@ -2,7 +2,7 @@
 
 | Document | Version | Status | Date | Owner |
 | --- | --- | --- | --- | --- |
-| LIR-PRG-RISK-REGISTER | 0.1 | Draft | 2026-12-14 | program-manager |
+| LIR-PRG-RISK-REGISTER | 1.0 | Approved | 2026-12-14 | program-manager |
 
 Created 2026-12-14 by `/npu:init`. Owned by `program-manager`. Updated at every gate and whenever a risk is found, changes or closes.
 
@@ -44,6 +44,7 @@ RISK-001 to RISK-006 were reviewed at S0: none is NPU- or NLP-specific, automoti
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-14 | cad-engineer | Seeded by /npu:init; added RISK-007 (tile estimate) and RISK-008 (analog and thermopile front end on a digital open shuttle) |
+| 1.0 | 2026-12-14 | auto | Approved for G0 |
 
 ## Assumptions
 

@@ -1,0 +1,94 @@
+{
+  "gate": "G1",
+  "decision": "pass",
+  "mode": "review",
+  "reviewer": "gate-reviewer",
+  "decided_at": "2026-12-15T11:48:00Z",
+  "checks": [
+    {
+      "id": "artifacts_exist",
+      "passed": true,
+      "detail": "10 artifacts present"
+    },
+    {
+      "id": "state_valid",
+      "passed": true,
+      "detail": ".npu/state.json matches the schema and every closed gate has its record"
+    },
+    {
+      "id": "docs_versioned",
+      "passed": true,
+      "detail": "11 documents have a control table and revision history"
+    },
+    {
+      "id": "ideas_valid",
+      "passed": true,
+      "detail": "docs/product-research/concept/ideation.md valid"
+    },
+    {
+      "id": "workloads_valid",
+      "passed": true,
+      "detail": "docs/product-research/concept/workload-catalogue.md valid"
+    },
+    {
+      "id": "mrd_valid",
+      "passed": true,
+      "detail": "docs/product-research/concept/mrd.md valid"
+    },
+    {
+      "id": "mrd_differentiators",
+      "passed": true,
+      "detail": "4 differentiators"
+    },
+    {
+      "id": "competitors_valid",
+      "passed": true,
+      "detail": "docs/product-research/competition/competitors.md, docs/product-research/competition/benchmarks.md valid"
+    },
+    {
+      "id": "scorecard_valid",
+      "passed": true,
+      "detail": "docs/product-research/competition/scorecard.md valid"
+    },
+    {
+      "id": "business_case_refreshed",
+      "passed": true,
+      "detail": "business-case.md '## S2 refresh' cites competitive-brief.md and states 19 numbers"
+    },
+    {
+      "id": "frozen_intact",
+      "passed": true,
+      "detail": "nothing frozen yet"
+    },
+    {
+      "id": "no_placeholders",
+      "passed": true,
+      "detail": "no placeholders or example rows in 10 documents"
+    }
+  ],
+  "notes": "G1 review pass: 12/12 checks; required H1-H9, H11 pass; spot checks resolve; 3 evidence flags are part names. as_of re-synced 2026-12-14 -> 2026-12-15 by user choice after first review failed H11. Advisory for S3: competitive-brief.md:46,83,87 production accuracy text stale vs WL-16; scorecard.md:36 OURS accuracy on pilot WL-05; stale refs business-case.md:132, risk-register.md:70, nre-cost-model.md:152.",
+  "freeze": [
+    "docs/product-research/concept/mrd.md"
+  ],
+  "frozen_hashes": {
+    "docs/product-research/concept/mrd.md": "e049963105351b5f487d8e559ca8cfa83f8d9285690bbe4abf40edaf29e9001a"
+  },
+  "doc_versions": {
+    "docs/product-research/concept/ideation.md": "1.0",
+    "docs/product-research/concept/market-sizing.md": "1.0",
+    "docs/product-research/concept/workload-catalogue.md": "1.0",
+    "docs/product-research/concept/nre-cost-model.md": "1.0",
+    "docs/product-research/concept/business-case.md": "1.0",
+    "docs/product-research/concept/mrd.md": "1.0",
+    "docs/product-research/competition/competitors.md": "1.0",
+    "docs/product-research/competition/benchmarks.md": "1.0",
+    "docs/product-research/competition/scorecard.md": "1.0",
+    "docs/product-research/competition/competitive-brief.md": "1.0",
+    "docs/program/risk-register.md": "2.0"
+  },
+  "git": {
+    "commit": "dcb3f0011377c6d9c5f9cfc6e49e0b635529d013",
+    "dirty": false
+  },
+  "tag": "npu/lir/G1"
+}

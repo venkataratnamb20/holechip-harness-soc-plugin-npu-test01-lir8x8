@@ -8,7 +8,7 @@ currency = "USD"
 S2 = "Tiny Tapeout analog specifications page, retrieved 2026-12-14: minimum analog tile cost EUR 140 (EUR 70 per tile); analog pins EUR 40 for the first 2 and EUR 100 per further pin. https://tinytapeout.com/specs/analog/"
 S3 = "ChipFoundry home page, retrieved 2026-12-14: chipIgnite on SkyWater 130 nm at USD 14,950 per tapeout; up to 15 mm2, 38 IOs; 100 QFN parts or bare die plus a dev board; CI2705 commitment 2027-03-20, tapeout 2027-05-19, delivery 2027-11-03. https://chipfoundry.io/"
 S6 = "Project file docs/product-research/concept/market-sizing.md (LIR-PR-MARKET-SIZING): module ASP USD 12; year-3 SOM USD 1.35 M, about 112.5 K modules a year."
-A1 = "Tiny Tapeout Sky130 tiles for the pilot: 6 (a 3x2 block), from the tile fit."
+A1 = "Tiny Tapeout Sky130 tiles for the pilot: 16 (an 8x2 block in 1 slot), the user's fixed choice of 2026-12-15 (ADR-0001, Accepted); fill 34.65% of the cell area in LIR-PR-PPA-BUDGET."
 A2 = "Three Tiny Tapeout dev kits and one shipment for bring-up."
 A3 = "Open-source flow (LibreLane, OpenROAD, Yosys, KLayout, cocotb, Verilator): zero licence cost."
 A7 = "Fully loaded cost per person-month USD 12,000."
@@ -45,9 +45,9 @@ contingency = { value = 0.25, tag = "A8" }
 
   [[scenario.line]]
   category = "Silicon"
-  item = "Tiny Tapeout tiles (3x2)"
+  item = "Tiny Tapeout tiles (8x2)"
   currency = "EUR"
-  quantity = { value = 6, tag = "A1" }
+  quantity = { value = 16, tag = "A1" }
   unit_cost = { value = 70, tag = ["S2", "A12"] }
 
   [[scenario.line]]

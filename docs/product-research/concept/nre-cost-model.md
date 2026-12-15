@@ -2,7 +2,7 @@
 
 | Document | Version | Status | Date | Owner |
 | --- | --- | --- | --- | --- |
-| LIR-PR-NRE-COST-MODEL | 1.0 | Approved | 2026-12-15 | product-manager |
+| LIR-PR-NRE-COST-MODEL | 2.0 | Approved | 2026-12-15 | product-manager |
 
 **As of:** 2026-12-15 (current); every price is dated on or before it.
 **Base currency:** USD (EUR lines converted at the rate in [A11]).
@@ -18,7 +18,7 @@
 
 | Scenario | Kind | What it delivers | Relation to other scenarios |
 | --- | --- | --- | --- |
-| `pilot-tt-sky130` | open-shuttle | Digital pilot in a 3x2 Tiny Tapeout block on TTSKY27a, chips on dev kits plus carrier boards [S1][A1] | Chosen pilot; first step of the program |
+| `pilot-tt-sky130` | open-shuttle | Digital pilot in an 8x2 Tiny Tapeout block (16 tiles, 1 slot, ADR-0001) on TTSKY27a, chips on dev kits plus carrier boards [S1][A1] | Chosen pilot; first step of the program |
 | `pilot-chipfoundry-sky130` | open-shuttle | The same digital design as its own die on chipIgnite CI2705, 100 QFN parts and a board [S3] | Alternative to the Tiny Tapeout pilot (cross-programme backup) |
 | `production-full-mask` | production | Production LIR ASIC with front end and ADC, in a two-die module with a partner thermopile die [A20] | Optional; follows the pilot, cumulative NRE is pilot plus production |
 
@@ -30,7 +30,7 @@
 
 | Category | Item | Quantity | Unit cost | Cost (USD) | Tags |
 | --- | --- | --- | --- | --- | --- |
-| Silicon | Tiny Tapeout tiles (3x2) | 6 [A1] | EUR 70.00 [S2][A12] | USD 462.00 | [S2][A1][A11][A12] |
+| Silicon | Tiny Tapeout tiles (8x2) | 16 [A1] | EUR 70.00 [S2][A12] | USD 1.23 K | [S2][A1][A11][A12] |
 | Packaging | Packaged chip on the dev kit (included in the dev kit) | 1 [A2] | USD 0.00 [A12] | USD 0.00 | [A2][A12] |
 | Boards | Tiny Tapeout dev kits | 3 [A2] | EUR 300.00 [A12] | USD 990.00 | [A2][A11][A12] |
 | Boards | Pilot carrier boards with external sensor, ADC and flash | 2 [A13] | USD 1.50 K [A13] | USD 3.00 K | [A13] |
@@ -42,22 +42,22 @@
 | People | RTL, verification, physical design, board and bring-up (people-months) | 14 [A9] | USD 12.00 K [A7] | USD 168.00 K | [A7][A9] |
 | Other | Shipping | 1 [A2] | EUR 25.00 [A12] | USD 27.50 | [A2][A11][A12] |
 | Other | Thermopile array samples, ADC and reference parts | 1 [A14] | USD 1.00 K [A14] | USD 1.00 K | [A14] |
-| **Subtotal** |  |  |  | **USD 174.68 K** | [S2][A1][A2][A3][A7][A9][A10][A11][A12][A13][A14] |
-| Contingency | 25% [A8] of subtotal |  |  | USD 43.67 K | [S2][A1][A2][A3][A7][A8][A9][A10][A11][A12][A13][A14] |
-| **Total NRE** |  |  |  | **USD 218.35 K** | [S2][A1][A2][A3][A7][A8][A9][A10][A11][A12][A13][A14] |
+| **Subtotal** |  |  |  | **USD 175.45 K** | [S2][A1][A2][A3][A7][A9][A10][A11][A12][A13][A14] |
+| Contingency | 25% [A8] of subtotal |  |  | USD 43.86 K | [S2][A1][A2][A3][A7][A8][A9][A10][A11][A12][A13][A14] |
+| **Total NRE** |  |  |  | **USD 219.31 K** | [S2][A1][A2][A3][A7][A8][A9][A10][A11][A12][A13][A14] |
 
 | Category | Cost (USD) | Share of subtotal | Tags |
 | --- | --- | --- | --- |
-| Silicon | USD 462.00 | 0.2645% | [S2][A1][A11][A12] |
+| Silicon | USD 1.23 K | 0.7022% | [S2][A1][A11][A12] |
 | EDA tools | USD 0.00 | 0% | [A3] |
 | IP licences | USD 0.00 | 0% | [A3] |
 | Packaging | USD 0.00 | 0% | [A2][A12] |
 | Test | USD 0.00 | 0% | [A9] |
 | Qualification | USD 0.00 | 0% | [A9] |
-| Boards | USD 3.99 K | 2.284% | [A2][A11][A12][A13] |
-| Compute | USD 1.20 K | 0.687% | [A10] |
-| People | USD 168.00 K | 96.18% | [A7][A9] |
-| Other | USD 1.03 K | 0.5882% | [A2][A11][A12][A14] |
+| Boards | USD 3.99 K | 2.274% | [A2][A11][A12][A13] |
+| Compute | USD 1.20 K | 0.684% | [A10] |
+| People | USD 168.00 K | 95.75% | [A7][A9] |
+| Other | USD 1.03 K | 0.5856% | [A2][A11][A12][A14] |
 
 ### Scenario `pilot-chipfoundry-sky130` (open-shuttle): Alternative pilot die on Sky130 via ChipFoundry chipIgnite CI2705
 
@@ -129,7 +129,7 @@ Break-even: 736,320 units at a unit margin of USD 5.00 [S6][A30][A31] (ASP USD 1
 
 | Scenario | Kind | Total NRE (USD) | Largest category | Break-even units | Cost per adopter |
 | --- | --- | --- | --- | --- | --- |
-| `pilot-tt-sky130` | open-shuttle | USD 218.35 K [S2][A1][A2][A3][A7][A8][A9][A10][A11][A12][A13][A14] | People | n/a | n/a |
+| `pilot-tt-sky130` | open-shuttle | USD 219.31 K [S2][A1][A2][A3][A7][A8][A9][A10][A11][A12][A13][A14] | People | n/a | n/a |
 | `pilot-chipfoundry-sky130` | open-shuttle | USD 265.19 K [S3][A3][A7][A8][A10][A13][A14][A15] | People | n/a | n/a |
 | `production-full-mask` | production | USD 3.68 M [A7][A20][A21][A22][A23][A24][A25][A26][A27][A28][A29][A32] | People | 736,320 [S6][A7][A20][A21][A22][A23][A24][A25][A26][A27][A28][A29][A30][A31][A32] | n/a |
 
@@ -149,7 +149,7 @@ All roles at a fully loaded USD 12,000 a person-month [A7].
 
 ## Shuttle options
 
-Programmes re-verified on 2026-12-14 for an `as_of` of 2026-12-14 [S1][S2][S3][S4][S5] (research note `docs/research/shuttles-2026-12-14.md`). Pilot needs: digital IO only (SPI to the external ADC and flash, I2C target, interrupt), Sky130 as the project PDK, GDS ready by 2027-04-30 [A19].
+Programmes re-verified on 2026-12-14, the date the pages and prices were read, for an `as_of` of 2026-12-15 [S1][S2][S3][S4][S5] (research note `docs/research/shuttles-2026-12-14.md`). Pilot needs: digital IO only (SPI to the external ADC and flash, I2C target, interrupt), Sky130 as the project PDK, GDS ready by 2027-04-30 [A19].
 
 **Tiny Tapeout Sky130 re-verification.**
 
@@ -161,19 +161,21 @@ Programmes re-verified on 2026-12-14 for an `as_of` of 2026-12-14 [S1][S2][S3][S
 
 ### Die-size estimate
 
+S3 re-read the cell areas from the Sky130 cell files in `LIR-PR-PPA-BUDGET` [S7]; the S1 estimate of 0.056 mm2 [A4][A5] is superseded.
+
 | Block | Basis | Cell area |
 | --- | --- | --- |
-| Logic | About 5000 NAND2-equivalent gates: fixed-point multiply-add for calibration, comparators, connected-component labeller, I2C target, SPI master, control, at about 3.75 um2 per Sky130 HD NAND2 [A4] | 0.019 mm2 [A4] |
-| Registers | About 1850 flip-flops: 1536 frame and background bits (WL-13) plus about 300 configuration and control bits, at about 20 um2 per flip-flop [A5] | 0.037 mm2 [A5] |
-| **Total cell area** | No SRAM macros: coefficients stream from external SPI flash; IO comes from the Tiny Tapeout tile ring; placement margin is the utilisation below [A6] | 0.056 mm2 [A4][A5] |
+| Logic | Calibration datapath, presence and background update, labeller and count, overheat alarm, I2C target, SPI master, control (PPA budget leaves) [S7] | 0.018768 mm2 [S7] |
+| Registers | Frame and background stores (768 bits each), alarm history, pipeline working registers, configuration and status registers (PPA budget leaves) [S7] | 0.045924 mm2 [S7] |
+| **Total cell area** | No SRAM macros: coefficients stream from external SPI flash; IO comes from the Tiny Tapeout tile ring; placement margin is the utilisation below [A6] | 0.064692 mm2 [S7] |
 
 ### Tile fit
 
-Estimate mode (`tile` = estimate), with the Sky130 block outlines [S4]; the chipIgnite area of up to 15 mm2 holds the design without tiling [S3].
+Fixed mode (8x2, 1 slot, the user's decision in ADR-0001; the state's `tile` field still reads estimate), with the Sky130 block outlines [S4]; the chipIgnite area of up to 15 mm2 holds the design without tiling [S3].
 
 <!-- Generated by tile_fit.py from tile-fit.toml. Edit the TOML and re-run; do not hand-edit this block. -->
 
-Tile: 167 x 108 um = 0.0180 mm2 per tile [A16]; utilisation 60% [A6]; cell area 0.0560 mm2 [A4][A5]. Configurations with a block outline in [tile.outlines] use it instead of W x H tiles.
+Tile: 167 x 108 um = 0.0180 mm2 per tile [A16]; utilisation 60% [A6]; cell area 0.0647 mm2 [S7]. Configurations with a block outline in [tile.outlines] use it instead of W x H tiles.
 
 | Configuration | Tiles | Area | Usable at utilisation | Fits |
 | --- | --- | --- | --- | --- |
@@ -185,17 +187,17 @@ Tile: 167 x 108 um = 0.0180 mm2 per tile [A16]; utilisation 60% [A6]; cell area 
 | 6x2 | 12 | 0.2326 mm2 [S4] | 0.1396 mm2 [S4][A6] | Yes |
 | 8x2 | 16 | 0.3111 mm2 [S4] | 0.1867 mm2 [S4][A6] | Yes |
 
-Recommendation: 3x2 in 1 slot; fill 81.26% [S4][A4][A5][A6]; headroom 0.0129 mm2 [S4][A4][A5][A6].
+Fixed: 8x2 in 1 slot; capacity 0.1867 mm2 [S4][A6]; Fits: headroom 0.1220 mm2 [S4][S7][A6].
 
-The 3x2 block is 81% full at 60% utilisation [S4][A4][A5][A6], so the estimate leaves little headroom (RISK-007). If S3 grows the design, 4x2 holds it with 8 tiles at about EUR 140 more [S2][A12]; see Sensitivity.
+The user fixed the pilot block at **8x2 (16 tiles, 1 slot)** on 2026-12-15 (ADR-0001, Accepted). The S3 cell area of 0.064692 mm2 [S7] fills 34.65% of the 0.1867 mm2 usable at 60% utilisation [S4][S7][A6], leaving 0.1220 mm2 of headroom [S4][S7][A6]; 3x2 would have been 93.87% full and 4x2 70.0% [S7]. The 8x2 block is the largest Sky130 shape [S4], so there is no larger single-slot fallback; growth beyond it needs a second slot (RISK-007). The 16 tiles cost EUR 1,120 [S2][A12], about EUR 560 more than 4x2.
 
 ### Comparison
 
 | Option | Programme | PDK | Area per slot | Dies delivered | Price | Deadline | Delivery | Licence and IP terms | Status | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | Tiny Tapeout TTSKY27a | Sky130 | 3x2 block, 508.76 x 225.76 um [S4] | Chip on a dev kit | EUR 70 per tile [S2][A12], unverified for digital | May 2027, submission, no fixed day [S1] | Shipping est. November 2027 [S1] | Apache-2.0 templates; Sky130 chip terms unconfirmed [S5] | Planned | [S1][S2][S4][S5] |
+| A | Tiny Tapeout TTSKY27a | Sky130 | 8x2 block, 1378.16 x 225.76 um [S4] | Chip on a dev kit | EUR 70 per tile [S2][A12], unverified for digital | May 2027, submission, no fixed day [S1] | Shipping est. November 2027 [S1] | Apache-2.0 templates; Sky130 chip terms unconfirmed [S5] | Planned | [S1][S2][S4][S5] |
 | B | ChipFoundry chipIgnite CI2705 | Sky130 | Up to 15 mm2, 38 IOs [S3] | 100 QFN parts or bare die, dev board [S3] | USD 14,950 per tapeout [S3] | Commitment 2027-03-20; tapeout 2027-05-19 [S3] | 2027-11-03 [S3] | Terms not read [unverified] | Scheduled | [S3] |
-| C | Tiny Tapeout TTSKY27b | Sky130 | 3x2 block [S4] | Chip on a dev kit | As A [A12] | September 2027, submission [S1] | Shipping est. April 2028 [S1] | As A [S5] | Planned | [S1][S4] |
+| C | Tiny Tapeout TTSKY27b | Sky130 | 8x2 block [S4] | Chip on a dev kit | As A [A12] | September 2027, submission [S1] | Shipping est. April 2028 [S1] | As A [S5] | Planned | [S1][S4] |
 | D | Tiny Tapeout TTIHP27a | IHP SG13G2 | Tiles | Chip on a dev kit | Not read [unverified] | Closes 2027-03-08 [S1] | Shipping est. 2027-08-23 [S1] | IHP chips on loan, cannot be sold (research note) | Open | [S1] |
 | E | Cadence and SkyWater open MPW | Sky130 | Not read [unverified] | Not read | Not read [unverified] | Last known 2026-01-16, passed (research note) | n/a | Not read | No later run found | research note |
 
@@ -223,9 +225,9 @@ Primary: A; backup: C; tie at 3.90 [A17][A18]: break it on a named criterion and
 
 ### Selection
 
-- **Primary A: Tiny Tapeout TTSKY27a** (shuttle ID `tinytapeout-sky130`, the state's setting, so no state change is proposed). Same PDK as the project, a 3x2 block holds the cell area [S4][A4][A5][A6], lowest cost, owner preference. The tie with C at 3.90 [A17][A18] is broken on Time to silicon: A ships about five months earlier [S1]. Its May 2027 deadline is a month, not a date, and leaves about one month after the GDS-ready date [S1][A19]; re-check the runs page monthly.
+- **Primary A: Tiny Tapeout TTSKY27a** (shuttle ID `tinytapeout-sky130`, the state's setting, so no state change is proposed). Same PDK as the project, the user's 8x2 block holds the S3 cell area at 34.65% fill [S4][S7][A6], lowest cost, owner preference. The tie with C at 3.90 [A17][A18] is broken on Time to silicon: A ships about five months earlier [S1]. Its May 2027 deadline is a month, not a date, and leaves about one month after the GDS-ready date [S1][A19]; re-check the runs page monthly.
 - **Backup C: Tiny Tapeout TTSKY27b**, a different run of the same programme, if A's GDS slips; costs the same, chips about April 2028 [S1].
-- **Cross-programme alternate B: chipIgnite CI2705** (3.60 [A17][A18]), if Tiny Tapeout Sky130 terms turn out unsuitable for a commercial project; commit by 2027-03-20 [S3], at USD 265.19 K total pilot NRE against USD 218.35 K (scenario comparison above).
+- **Cross-programme alternate B: chipIgnite CI2705** (3.60 [A17][A18]), if Tiny Tapeout Sky130 terms turn out unsuitable for a commercial project; commit by 2027-03-20 [S3], at USD 265.19 K total pilot NRE against USD 219.31 K (scenario comparison above).
 - Excluded: D (deadline before the GDS-ready date, other PDK, loaned chips) and E (no live run).
 - Risks now in the register: RISK-011 (Tiny Tapeout Sky130 commercial terms and tile price unconfirmed) and RISK-004 (May 2027 month-only deadline). Still to file by the program manager: an ADR recording the TTSKY27a choice and the off-chip sensor, front end and ADC split.
 
@@ -239,17 +241,18 @@ Each row reruns `nre_model.py` on a copy of `nre-inputs.toml` with one input cha
 
 | Input | Low | Base | High | Total NRE at low | Total NRE at high | Break-even at low | Break-even at high |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pilot people-months | 10 [A9] | 14 [A9] | 20 [A9] | USD 158.35 K [A7][A9] | USD 308.35 K [A7][A9] | n/a | n/a |
-| Pilot tiles | 6 [A1] | 6 [A1] | 8 (4x2) [A1] | USD 218.35 K [A1][A12] | USD 218.54 K [A1][A12] | n/a | n/a |
+| Pilot people-months | 10 [A9] | 14 [A9] | 20 [A9] | USD 159.31 K [A7][A9] | USD 309.31 K [A7][A9] | n/a | n/a |
+| Pilot tiles | 8 (4x2) [A1] | 16 (8x2) [A1] | 16 (8x2, largest shape) [A1] | USD 218.54 K [A1][A12] | USD 219.31 K [A1][A12] | n/a | n/a |
 | Production people-months | 80 [A28] | 120 [A28] | 180 [A28] | USD 3.06 M [A7][A28] | USD 4.62 M [A7][A28] | 611,520 [A28][A30][A31] | 923,520 [A28][A30][A31] |
 | Production unit cost | USD 5 [A31] | USD 7 [A31] | USD 9 [A31] | USD 3.68 M [A31] | USD 3.68 M [A31] | 525,943 [A30][A31] | 1,227,200 [A30][A31] |
 
-People dominate every scenario; the silicon line of the Tiny Tapeout pilot is under USD 500 [S2][A1][A11][A12].
+People dominate every scenario; the silicon line of the Tiny Tapeout pilot is USD 1.23 K for 16 tiles [S2][A1][A11][A12].
 
 ## Conclusion
 
-- Pilot: USD 158–308 K for the Tiny Tapeout route, base USD 218.35 K [A7][A9][A12], inside the USD 250 K cap assumed in `LIR-PR-IDEATION`; USD 265.19 K for chipIgnite [S3][A15]. Confidence Medium: people-months are estimates, silicon prices are small and partly unverified [A12].
+- Pilot: USD 159.31–309.31 K for the Tiny Tapeout route, base USD 219.31 K on an 8x2 block of 16 tiles [A1][A7][A9][A12], inside the USD 250 K cap assumed in `LIR-PR-IDEATION`; USD 265.19 K for chipIgnite [S3][A15]. Confidence Medium: people-months are estimates, silicon prices are small and partly unverified [A12].
 - Production: USD 3.06–4.62 M, base USD 3.68 M [A20][A21][A22][A23][A24][A25][A26][A27][A28][A29][A32], all estimates, not quotes; confidence Low. Break-even of about 736 K modules needs about 6.5 years of base year-3 SOM [S6][A30][A31].
+- Production die cap: ADR-0003 (Accepted) sets the production die cap to 4 mm x 4 mm = 16 mm2, while the 5.0 mm2 estimate stays the planning value [S8]. No NRE line scales with die area (the mask set, IP, package, test and people lines are lump sums [A20][A21][A23][A24][A25][A28]), so the production NRE stays USD 3.68 M. The USD 7 unit cost and its USD 1 LIR ASIC allowance [A31] hold for the 5.0 mm2 planning die; a die that grew towards the 16 mm2 cap would have about a third as many dies per wafer and push the unit cost above that allowance [S8] (RISK-015).
 - For the business case: the pilot is affordable and retires the digital risk only; production economics hinge on unit margin and the SOM ramp, and on a partner thermopile die (not costed here).
 
 ## Sources
@@ -260,14 +263,16 @@ People dominate every scenario; the silicon line of the Tiny Tapeout pilot is un
 - [S4] Tiny Tapeout tt-support-tools, `tech/sky130A/tile_sizes.yaml`, read 2026-12-14: block outlines 1x1 161.00 x 111.52 um to 8x2 1378.16 x 225.76 um; 3x2 508.76 x 225.76 um. https://github.com/TinyTapeout/tt-support-tools/blob/main/tech/sky130A/tile_sizes.yaml
 - [S5] Tiny Tapeout FAQ, retrieved 2026-12-14 (research note): templates Apache-2.0 by default; no tile prices (points to the calculator); no Sky130 ownership, resale or commercial-use terms. https://tinytapeout.com/faq/
 - [S6] Project file `docs/product-research/concept/market-sizing.md` (LIR-PR-MARKET-SIZING): module ASP USD 12; year-3 SOM USD 1.35 M, about 112.5 K modules a year (low 56.25 K, high 187.5 K).
+- [S7] Project file `docs/product-research/requirements/ppa-budget.md` (LIR-PR-PPA-BUDGET) and `docs/decisions/ADR-0001-pilot-pdk-shuttle-and-tiles.md` (ADR-0001, Accepted), 2026-12-15: pilot leaves sum to 64692.1 um2 of standard cells (logic 18768.1, registers 45924.0) re-read from the Sky130 cell files; 3x2 fits at 93.87% fill, 4x2 at 70.0%; the user fixed the pilot at 8x2 (16 tiles, 1 slot), ADR-0001 Accepted.
+- [S8] `docs/decisions/ADR-0003-production-node-and-die-cap.md` (ADR-0003, Accepted), 2026-12-15: production die cap 4 mm x 4 mm = 16 mm2; 5.0 mm2 estimate stays the planning value; a die near the cap has about a third as many dies per wafer.
 
 ## Assumptions
 
-- [A1] Pilot tiles: 6 (a 3x2 block) from the tile fit; 8 (4x2) in the high case.
+- [A1] Pilot tiles: 16 (an 8x2 block in 1 slot), the user's fixed choice in ADR-0001 [S7], at 34.65% fill; 8 (4x2) in the low case for comparison. Price per tile is [A12].
 - [A2] Three Tiny Tapeout dev kits and one shipment for bring-up.
 - [A3] Open-source flow (LibreLane, OpenROAD, Yosys, KLayout, cocotb, Verilator): zero licence cost; no third-party IP in the pilot.
-- [A4] Logic cell area 0.019 mm2: about 5000 NAND2-equivalent gates at about 3.75 um2 per Sky130 HD NAND2; cell area recalled, not re-read from the library. Confirm: chief architect in S3 (PPA budget).
-- [A5] Register cell area 0.037 mm2: about 1850 flip-flops at about 20 um2 each; recalled, not re-read. Confirm: chief architect in S3.
+- [A4] S1 estimate, superseded by S7 in S3: logic cell area 0.019 mm2: about 5000 NAND2-equivalent gates at about 3.75 um2 per Sky130 HD NAND2; cell area recalled, not re-read from the library. Confirm: chief architect in S3 (PPA budget).
+- [A5] S1 estimate, superseded by S7 in S3: register cell area 0.037 mm2: about 1850 flip-flops at about 20 um2 each; recalled, not re-read. Confirm: chief architect in S3.
 - [A6] Placement utilisation 60% of a Tiny Tapeout tile.
 - [A7] Fully loaded cost USD 12,000 per person-month. Confirm: product owner.
 - [A8] Contingency 25% on pilot scenarios.
@@ -293,7 +298,7 @@ People dominate every scenario; the silicon line of the Tiny Tapeout pilot is un
 - [A28] ESTIMATE: production design team 120 people-months (low 80, high 180), split as in the People plan.
 - [A29] Contingency 30% on the production scenario.
 - [A30] Production module ASP USD 12, the base of the market sizing (S6).
-- [A31] ESTIMATE: production module unit cost USD 7 (low 5, high 9): partner thermopile die about 3, LIR ASIC about 1, package and lens about 2, calibration and test about 1.
+- [A31] ESTIMATE: production module unit cost USD 7 (low 5, high 9): partner thermopile die about 3, LIR ASIC about 1, package and lens about 2, calibration and test about 1. Re-checked against ADR-0003 [S8]: the 5.0 mm2 planning die is judged to stay within the USD 1 ASIC allowance including test; a die near the 16 mm2 cap would not. Not quoted.
 - [A32] Production compute: 12 months at USD 1,000.
 
 ## Revision history
@@ -303,3 +308,7 @@ People dominate every scenario; the silicon line of the Tiny Tapeout pilot is un
 | 0.1 | 2026-12-14 | product-manager | First draft: Tiny Tapeout and chipIgnite pilots, production estimate, shuttle options with tile fit and scores (TTSKY27a primary) |
 | 0.2 | 2026-12-15 | product-manager | As-of date moved to 2026-12-15 (G1 review fix); sources unchanged; shuttle selection cites RISK-011 and RISK-004 |
 | 1.0 | 2026-12-15 | gate-reviewer | Approved for G1 |
+| 1.1 | 2026-12-15 | product-manager | Post-G1: shuttle-options line states the price-read date (2026-12-14) and the as-of date (2026-12-15) |
+| 1.2 | 2026-12-15 | product-manager | S3 back-propagation: pilot booked as 4x2 (8 tiles) on the PPA-budget cell area 0.064692 mm2 (ADR-0001); pilot base USD 218.54 K; production die cap 6 mm2 (ADR-0003) re-checked, production NRE unchanged |
+| 1.3 | 2026-12-15 | product-manager | User decision: pilot fixed at 8x2 (16 tiles, 1 slot, 34.65% fill), pilot base USD 219.31 K; production die cap 16 mm2 (ADR-0003) with the 5.0 mm2 planning die, production NRE unchanged |
+| 2.0 | 2026-12-15 | gate-reviewer; change control accepted by user | Approved for G2 |

@@ -2,7 +2,7 @@
 
 | Document | Version | Status | Date | Owner |
 | --- | --- | --- | --- | --- |
-| LIR-PR-BENCHMARKS | 1.0 | Approved | 2026-12-15 | competitive-analyst |
+| LIR-PR-BENCHMARKS | 2.0 | Approved | 2026-12-15 | competitive-analyst |
 
 Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) · As of: 2026-12-15
 
@@ -21,7 +21,7 @@ Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) ·
 | --- | --- | --- | --- | --- | --- | --- |
 | Presence (this project) | Background subtraction with adaptive threshold | 8x8 calibrated frame / 1 flag | 16-bit fixed point | Detection rate >= 95% at 3 m, still seated person | n/a; detection rate and latency <= 1 s | WL-01, WL-02 |
 | People count (this project) | Threshold plus connected-component labelling | 8x8 frame / count 0 to 7 | 16-bit fixed point | Exact count >= 90%, 0 to 5 people, ceiling 2.5 to 3 m | n/a; exact-count rate | WL-03, WL-04 |
-| Temperature accuracy (this project) | Per-pixel calibration | 8x8 raw frame / 0.25 °C steps | 16-bit fixed point | Within ±3 °C over 0 to 100 °C | n/a; largest error against a blackbody | WL-05 |
+| Temperature accuracy (this project) | Per-pixel calibration | 8x8 raw frame / 0.25 °C steps | 16-bit fixed point | Production: within ±2.5 °C over 0 to 80 °C (WL-16); pilot: ±3 °C over 0 to 100 °C (WL-05) | n/a; largest error against a blackbody | WL-16, WL-05 |
 | NETD (this project) | Front end, ADC and calibration | 8x8 frame / 8x8 frame | 16-bit ADC | At most 0.25 K at 10 frames/s | n/a; pixel standard deviation on a uniform blackbody | WL-06 |
 | Power (this project) | Production SoC, sensor die excluded | n/a | 16-bit | At most 5 mW active at 10 frames/s; 20 µW sleep | n/a; average power at 3.3 V | WL-10, WL-11 |
 
@@ -44,7 +44,7 @@ Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) ·
 | BM-13 | COMP-milesight-vs351 | Vendor datasheet: bidirectional doorway count accuracy, upper end of 80 to 90% (WL-03 basis) | n/a | n/a | n/a | 90 | % | n/a | n/a | [S23] | Low |
 | BM-14 | OURS | Target: presence detection rate, seated person at 3 m | Background subtraction | 16-bit fixed point | n/a | >=95 | % | n/a | n/a | WL-01, MR-001 | Low |
 | BM-15 | OURS | Target: exact people-count rate, 0 to 5 people | Threshold plus labelling | 16-bit fixed point | n/a | >=90 | % | n/a | n/a | WL-03, MR-002 | Low |
-| BM-16 | OURS | Target: absolute temperature accuracy over 0 to 100 °C | Per-pixel calibration | 16-bit fixed point | n/a | 3 | degC | n/a | n/a | WL-05, MR-003 | Low |
+| BM-16 | OURS | Target: production absolute temperature accuracy over 0 to 80 °C | Per-pixel calibration | 16-bit fixed point | n/a | 2.5 | degC | n/a | n/a | WL-16, MR-014 | Low |
 | BM-17 | OURS | Target: NETD at 10 frames/s, production front end | Front end and ADC | 16-bit ADC | n/a | <=0.25 | K | n/a | n/a | WL-06, MR-009 | Low |
 | BM-18 | OURS | Target: frames processed on-chip | Calibration, presence, count | 16-bit fixed point | n/a | >=10 | frames/s | >=10 [A6] | frames/s | WL-04 | Low |
 | BM-19 | OURS | Target: average SoC power, sensor die excluded | Production SoC | 16-bit | n/a | <=5 | mW | n/a | n/a | WL-10, MR-008 | Low |
@@ -54,7 +54,7 @@ Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) ·
 ## Not comparable yet
 
 - Presence and count (BM-14, BM-15): no competitor component publishes a presence or count result. Panasonic, Melexis, Heimann and Omron sensors output temperatures and leave analytics to the host [S1], [S8], [S24]. BM-13 is a finished doorway-counting node (bidirectional crossings, 2.7 m mount, an 80 to 90% range) and not the WL-03 room count of 0 to 5 people, so Normalized stays `n/a`.
-- Accuracy (BM-02, BM-11, BM-12 against BM-16): ranges and conditions differ (0 to 80 °C high gain, a 45 °C test point, -20 to 380 °C) from WL-05's 0 to 100 °C, and one is a seller's claim, so the figures are shown side by side but not restated.
+- Accuracy (BM-02, BM-11, BM-12 against BM-16): ranges and conditions differ (0 to 80 °C high gain, a 45 °C test point, -20 to 380 °C) from WL-16's 0 to 80 °C (pilot WL-05 is ±3 °C over 0 to 100 °C), and one is a seller's claim, so the figures are shown side by side but not restated.
 - Power (BM-03, BM-06, BM-08 against BM-19): competitor values include the thermopile die and are derived from supply current at unstated frame rate; WL-10 excludes the sensor die [A2]. Sleep power (BM-20) has no competitor figure in any source read.
 - NETD (BM-05, BM-07, BM-10 against BM-17): vendor values are at 1 or 2 Hz and some are labelled "estimated" [S4]; the 10 frames/s restatement is first order [A3] and ignores the MLX90640 and MLX90642 resolution (32x24 pixels, each smaller). BM-17 is a production target; the pilot die has no front end (WL-06 note).
 - Grid-EYE and D6T NETD, and all HTPA16x16d, HTPA32x32d and MLX90641 rows, are not benchmarked: no stated NETD under conditions, or the source was a third-party listing (see `competitors.md` Gaps and conflicts).
@@ -92,3 +92,5 @@ Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) ·
 | 0.1 | 2026-12-15 | competitive-analyst | First draft: 21 benchmark rows normalised to WL- use-case rows |
 | 0.2 | 2026-12-15 | competitive-analyst | As-of date set to 2026-12-15 |
 | 1.0 | 2026-12-15 | gate-reviewer | Approved for G1 |
+| 1.1 | 2026-12-15 | competitive-analyst | OURS accuracy row BM-16 moved from pilot WL-05 (±3 °C) to production WL-16 (±2.5 °C, parity with Grid-EYE) |
+| 2.0 | 2026-12-15 | gate-reviewer; change control accepted by user | Approved for G2 |

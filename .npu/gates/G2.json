@@ -1,0 +1,118 @@
+{
+  "gate": "G2",
+  "decision": "pass",
+  "mode": "review",
+  "reviewer": "gate-reviewer",
+  "decided_at": "2026-12-15T12:28:14Z",
+  "checks": [
+    {
+      "id": "artifacts_exist",
+      "passed": true,
+      "detail": "7 artifacts present"
+    },
+    {
+      "id": "state_valid",
+      "passed": true,
+      "detail": ".npu/state.json matches the schema and every closed gate has its record"
+    },
+    {
+      "id": "docs_versioned",
+      "passed": true,
+      "detail": "7 documents have a control table and revision history"
+    },
+    {
+      "id": "prd_valid",
+      "passed": true,
+      "detail": "docs/product-research/requirements/prd.md valid"
+    },
+    {
+      "id": "srs_valid",
+      "passed": true,
+      "detail": "docs/product-research/requirements/srs.md valid"
+    },
+    {
+      "id": "spec_valid",
+      "passed": true,
+      "detail": "docs/product-research/requirements/target-spec-sheet.md, docs/product-research/requirements/power-states.md, docs/product-research/requirements/interfaces.md valid"
+    },
+    {
+      "id": "budget_valid",
+      "passed": true,
+      "detail": "138 budget rows in 24 trees are consistent"
+    },
+    {
+      "id": "trace_complete",
+      "passed": true,
+      "detail": "trace complete (MR 17, PR 26, REQ 67, SPEC 84)"
+    },
+    {
+      "id": "automotive_requirements",
+      "passed": true,
+      "detail": "automotive profile off"
+    },
+    {
+      "id": "frozen_intact",
+      "passed": true,
+      "detail": "frozen files unchanged (1 hashed)"
+    },
+    {
+      "id": "no_placeholders",
+      "passed": true,
+      "detail": "no placeholders or example rows in 7 documents"
+    }
+  ],
+  "notes": "G2 review pass: 11/11 checks; all required items pass (automotive n/a). Change control accepted by the user 2026-12-15. Pre-freeze fixes applied after review: stale ppa-budget text, OI risk links, REQ-PROC-002 verification, PRD due points, duty-cycle sizing, interfaces RISK-017; ADR-0005 added. State tile=estimate while ADR-0001 fixes 8x2 (changing it needs a G1 reopen).",
+  "freeze": [
+    "docs/product-research/**"
+  ],
+  "frozen_hashes": {
+    "docs/product-research/competition/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/product-research/competition/benchmarks.md": "e96dc2af8af5107a3fb9b9643055b0537ede045550323304096ba60498986306",
+    "docs/product-research/competition/competitive-brief.md": "aad6e8e9d7baea99437a6850c8997c50aaf4b32032b0e8c7af00aa870e259e7e",
+    "docs/product-research/competition/competitors.md": "a3d68cb5c2c0049fa9ba5f932fbc44af217363b4fb845eefba6596563294260f",
+    "docs/product-research/competition/scorecard.md": "e6bb7eedbb0ce6493db3c95880fc8aef09ff1b50c85ccf52c177056fcd153c66",
+    "docs/product-research/concept/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/product-research/concept/business-case.md": "0cab40226054c0a18b5d01afb973c97ca69312f6bfdd1f7365ae110457213968",
+    "docs/product-research/concept/ideation.md": "d7041b17687475714bccb06d6fa0dd86dddcbd46fad9659eca66689f4a4f94d1",
+    "docs/product-research/concept/market-model.toml": "111c282d11e1ea579bd28ab34da402ea5875f2aa9e3f39224e4ab0759b45bcb1",
+    "docs/product-research/concept/market-sizing.md": "3b0f3b405497fc3b4f3c20e1615cb106978365a15cdb5e6f9e11681d99375cd2",
+    "docs/product-research/concept/mrd.md": "e049963105351b5f487d8e559ca8cfa83f8d9285690bbe4abf40edaf29e9001a",
+    "docs/product-research/concept/nre-cost-model.md": "011ffd73c994085984934a78971e3e233fbb4853e06d47c18bdc793761ce16e3",
+    "docs/product-research/concept/nre-inputs.toml": "169506ab1a3fb567ba90cc6d71a7d4b0928c883dbd07de928c2124ff0f2cc75f",
+    "docs/product-research/concept/shuttle-scores.toml": "edb597357e6a6069d3964ddcffe1ce686eec8139ac4074f4cc4b4a9972621d40",
+    "docs/product-research/concept/tile-fit.toml": "ec7b225beaaf24bd30614cac7c70460018d69dd092a598571ae4952121545228",
+    "docs/product-research/concept/workload-catalogue.md": "d8603c6f1b6c21eb6cb140ebfc13f0498bc79cb8bedf8e9e104f3526482199b8",
+    "docs/product-research/requirements/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/product-research/requirements/interfaces.md": "27891e6a8c2b7d8c3e566031ad7a1dd0ff1aefd1f3ea3c26858f8914c4b67cc2",
+    "docs/product-research/requirements/power-states.md": "1d9a99bd8156b7c4ae2f8f349d78f103710f70af8c49773c550f38e6189c0b50",
+    "docs/product-research/requirements/ppa-budget.md": "e56747f94a3ad213bbfaf9451fa41b3bd7116866a6347a7b1fd6da29886b5584",
+    "docs/product-research/requirements/prd.md": "c39b9b83e519845c3851dcdadb3192053b45df1ba37d3ccb856e77be9525b2a3",
+    "docs/product-research/requirements/srs.md": "e473b9d0dc66a320b7a95ac24cd66e89a7c13527c79fb75380ecc8c055a2e1ca",
+    "docs/product-research/requirements/target-spec-sheet.md": "60b20ad57c156a78c75665f7f33d0f9f0e566fe8d03d6f293c11b3d13522b4cf",
+    "docs/product-research/requirements/traceability.md": "8c224635cf15e336d81614879cfbf1afce5fab01801c4bf8877bb364fde32e3e"
+  },
+  "doc_versions": {
+    "docs/product-research/concept/ideation.md": "1.0",
+    "docs/product-research/concept/market-sizing.md": "1.0",
+    "docs/product-research/concept/workload-catalogue.md": "1.0",
+    "docs/product-research/concept/nre-cost-model.md": "2.0",
+    "docs/product-research/concept/business-case.md": "2.0",
+    "docs/product-research/concept/mrd.md": "1.0",
+    "docs/product-research/competition/competitors.md": "1.0",
+    "docs/product-research/competition/benchmarks.md": "2.0",
+    "docs/product-research/competition/scorecard.md": "2.0",
+    "docs/product-research/competition/competitive-brief.md": "2.0",
+    "docs/product-research/requirements/prd.md": "1.0",
+    "docs/product-research/requirements/srs.md": "1.0",
+    "docs/product-research/requirements/ppa-budget.md": "1.0",
+    "docs/product-research/requirements/power-states.md": "1.0",
+    "docs/product-research/requirements/interfaces.md": "1.0",
+    "docs/product-research/requirements/target-spec-sheet.md": "1.0",
+    "docs/program/risk-register.md": "3.0"
+  },
+  "git": {
+    "commit": "29bad6911413d7f0302136faf5f30da7c7f728ea",
+    "dirty": false
+  },
+  "tag": "npu/lir/G2"
+}

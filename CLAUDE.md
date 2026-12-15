@@ -17,7 +17,7 @@ Created 2026-12-14 by `/npu:init`. This project uses the `npu` Claude Code plugi
 | Business model | commercial | `commercial` (unit revenue), `ip-licensing` (licence fees and royalties), or `open-source`, `academic`, `internal` (value by adoption or cost avoided, not unit revenue) |
 | Automotive | off | When on: SRS area `SAF`, spec category `Safety`, ISO 26262 and AEC-Q100 items at G2 |
 | EDA vendor (deferred track) | undecided | Preference for the deferred commercial track only (Synopsys, Cadence, Siemens EDA, or undecided); nothing commercial runs in Phase 1 |
-| Research as-of date | 2026-12-14 | If in the past, as-of mode: only sources dated on or before it count, and what did not exist yet is recorded as not available |
+| Research as-of date | 2026-12-15 | If in the past, as-of mode: only sources dated on or before it count, and what did not exist yet is recorded as not available |
 | Tracker | markdown | See "Tracker" below |
 | CI | github | `github`: `.github/workflows/npu-product-research.yaml` runs `npu-gate ci` on every push and pull request |
 | Flow | open | Open-source tools only in Phase 1 |

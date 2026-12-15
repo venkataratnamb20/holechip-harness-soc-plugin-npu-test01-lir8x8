@@ -1,0 +1,31 @@
+# Tile fit for the LIR pilot, estimate mode (state tile = {"mode": "estimate"}).
+# Tags are numbered as in nre-cost-model.md. Run:
+#   python3 <plugin>/skills/shuttle-selection/scripts/tile_fit.py docs/product-research/concept/tile-fit.toml
+
+[meta]
+mode = "estimate"
+utilisation = { value = 0.6, tag = "A6" }
+
+[tags]
+S4 = "Tiny Tapeout tt-support-tools, tech/sky130A/tile_sizes.yaml, read 2026-12-14: block outlines 1x1 161.00 x 111.52 um, 1x2 161.00 x 225.76 um, 2x2 334.88 x 225.76 um, 3x2 508.76 x 225.76 um, 4x2 682.64 x 225.76 um, 6x2 1030.40 x 225.76 um, 8x2 1378.16 x 225.76 um. https://github.com/TinyTapeout/tt-support-tools/blob/main/tech/sky130A/tile_sizes.yaml"
+A4 = "Logic cell area of the pilot: about 5000 NAND2-equivalent gates (fixed-point multiply-add, comparators, connected-component labeller, I2C target, SPI master, control) at about 3.75 um2 per Sky130 HD NAND2."
+A5 = "Register cell area of the pilot: about 1850 flip-flops (1536 frame and background bits from WL-13 plus about 300 configuration and control bits) at about 20 um2 per Sky130 HD flip-flop."
+A6 = "Planned placement utilisation of a Tiny Tapeout tile, covering routing, power-grid and clock-tree margin."
+A16 = "Nominal single tile of about 167 x 108 um for Sky130 (ttsky template); the outlines in S4 are used for every shape."
+
+[tile]
+width_um = { value = 167, tag = "A16" }
+height_um = { value = 108, tag = "A16" }
+configs = ["1x1", "1x2", "2x2", "3x2", "4x2", "6x2", "8x2"]
+
+[tile.outlines]
+"1x1" = { width_um = { value = 161, tag = "S4" }, height_um = { value = 111.52, tag = "S4" } }
+"1x2" = { width_um = { value = 161, tag = "S4" }, height_um = { value = 225.76, tag = "S4" } }
+"2x2" = { width_um = { value = 334.88, tag = "S4" }, height_um = { value = 225.76, tag = "S4" } }
+"3x2" = { width_um = { value = 508.76, tag = "S4" }, height_um = { value = 225.76, tag = "S4" } }
+"4x2" = { width_um = { value = 682.64, tag = "S4" }, height_um = { value = 225.76, tag = "S4" } }
+"6x2" = { width_um = { value = 1030.4, tag = "S4" }, height_um = { value = 225.76, tag = "S4" } }
+"8x2" = { width_um = { value = 1378.16, tag = "S4" }, height_um = { value = 225.76, tag = "S4" } }
+
+[design]
+cell_area_mm2 = { value = 0.056, tag = ["A4", "A5"] }

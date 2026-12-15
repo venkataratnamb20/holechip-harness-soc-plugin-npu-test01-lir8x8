@@ -1,0 +1,52 @@
+# Bottom-up market model for LIR (thermal-array sensor SoC), market-sizing skill.
+# Every number is tagged; tags are numbered as in market-sizing.md.
+# Run: python3 <plugin>/skills/market-sizing/scripts/market_model.py docs/product-research/concept/market-model.toml --strict
+
+[meta]
+currency = "USD"
+year = 2026  # A13
+max_ratio = { value = 3.0, tag = "A11" }
+
+[tags]
+S1 = "pmarketresearch, Worldwide industrial use and consumer electronics thermopile infrared array sensors market research, updated 2026-06-12, retrieved 2026-12-14: USD 564.5 M in 2025, USD 1.05 B by 2032, CAGR 9.28%; low resolution 8x8 to 32x32; applications Consumer Electronics and Appliances, Industrial Process Control, Smart Building and HVAC, Medical; standard thermopile array packages USD 2 to 15. https://pmarketresearch.com/worldwide-industrial-use-and-consumer-electronics-thermopile-infrared-array-sensors-market-research/"
+S2 = "MarketIntelo, Thermopile Array Sensors Market Research Report 2034, last updated 2026-06-12, retrieved 2026-12-14: USD 0.4 B in 2025, USD 0.8 B by 2034, CAGR 7.8%; end users automotive 32.5%, consumer electronics 24.2%, industrial 20.8%, healthcare 12.1%; smart building management opportunity USD 40-60 M by 2034. https://marketintelo.com/report/thermopile-array-sensors-market"
+A1 = "Building and HVAC devices a year that could host an occupancy sensor (ceiling occupancy sensors, room thermostats and controllers, lighting controllers, VRF indoor units)."
+A2 = "Share of those building devices that use a thermal array (rather than PIR, ultrasonic or none) for presence or counting."
+A3 = "Production module ASP to the OEM (thermopile die plus LIR SoC, calibrated), placed near the top of the USD 2 to 15 package range of S1 because it adds on-chip analytics."
+A4 = "Share of the building TAM that is serviceable: I2C hosts, 3.3 V supply, ceiling-mount rooms up to the counting range, regions the channel reaches."
+A5 = "Obtainable share of SAM for a new entrant by year 3 after launch."
+A6 = "Appliances and electrical cabinets a year that could host a hot-spot sensor (room air conditioners, cooktops, microwave ovens, switchgear and battery cabinets)."
+A7 = "Share of those appliances and cabinets fitted with a thermal array for hot-spot or overheat monitoring."
+A8 = "Share of the appliance TAM that is serviceable: OEMs that accept a two-die module and an I2C interface, consumer temperature range."
+A9 = "Share of the S1 scope (industrial and consumer array sensors, all resolutions) that matches the LIR TAM definition (8x8 class in building, HVAC, appliance and cabinet uses)."
+A10 = "Share of the S2 scope (all thermopile array sensors, all end users) that matches the LIR TAM definition; excludes automotive and medical."
+A11 = "Method setting: the bottom-up TAM may differ from a comparable top-down figure by up to this factor before the gap must be explained."
+A13 = "Model year 2026, the year of the as-of date; 2025 anchors used without growth."
+
+[[segment]]
+name = "Smart building and HVAC occupancy (IDEA-01)"
+unit_label = "modules"
+units = { value = 60000000, tag = "A1" }
+attach_rate = { value = 0.10, tag = "A2" }
+asp = { value = 12.0, tag = ["S1", "A3"] }
+serviceable_share = { value = 0.4, tag = "A4" }
+obtainable_share = { value = 0.03, tag = "A5" }
+
+[[segment]]
+name = "Appliance and cabinet overheat (IDEA-02)"
+unit_label = "modules"
+units = { value = 150000000, tag = "A6" }
+attach_rate = { value = 0.03, tag = "A7" }
+asp = { value = 12.0, tag = ["S1", "A3"] }
+serviceable_share = { value = 0.3, tag = "A8" }
+obtainable_share = { value = 0.03, tag = "A5" }
+
+[[top_down]]
+label = "Industrial and consumer thermopile IR array sensors 2025 (pmarketresearch)"
+value = { value = 564500000, tag = "S1" }
+scope_share = { value = 0.25, tag = "A9" }
+
+[[top_down]]
+label = "Thermopile array sensors 2025 (MarketIntelo)"
+value = { value = 400000000, tag = "S2" }
+scope_share = { value = 0.30, tag = "A10" }

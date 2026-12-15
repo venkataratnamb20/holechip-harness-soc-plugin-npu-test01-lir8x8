@@ -4,7 +4,7 @@
   "profile": "edge",
   "pdk": "sky130",
   "flow": "open",
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "pilot": "open-shuttle",
   "business_model": "commercial",
   "shuttle": "tinytapeout-sky130",
@@ -16,7 +16,7 @@
   "ci": "github",
   "eda_vendor": "undecided",
   "layout_version": 2,
-  "stage": "S1",
+  "stage": "S2",
   "active": null,
   "gates": {
     "G0": {

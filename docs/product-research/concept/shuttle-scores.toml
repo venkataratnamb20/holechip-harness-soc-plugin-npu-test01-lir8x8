@@ -1,0 +1,70 @@
+# Shuttle scoring for the LIR pilot (shuttle-selection skill). Tags are numbered as in nre-cost-model.md.
+# Run: python3 <plugin>/skills/shuttle-selection/scripts/score_options.py docs/product-research/concept/shuttle-scores.toml
+
+[tags]
+A17 = "Criterion weights set by the product manager (program manager to confirm); they sum to one."
+A18 = "Scores of 1 to 5 per criterion, judged from the comparison table in nre-cost-model.md against a GDS-ready date of 2027-04-30 (A19)."
+
+[[criterion]]
+name = "Deadline fit"
+weight = { value = 0.15, tag = "A17" }
+
+[[criterion]]
+name = "Time to silicon"
+weight = { value = 0.15, tag = "A17" }
+
+[[criterion]]
+name = "Area fit"
+weight = { value = 0.10, tag = "A17" }
+
+[[criterion]]
+name = "Cost per useful mm2"
+weight = { value = 0.15, tag = "A17" }
+
+[[criterion]]
+name = "Packaging and boards"
+weight = { value = 0.15, tag = "A17" }
+
+[[criterion]]
+name = "Terms"
+weight = { value = 0.10, tag = "A17" }
+
+[[criterion]]
+name = "Programme risk"
+weight = { value = 0.10, tag = "A17" }
+
+[[criterion]]
+name = "PDK fit"
+weight = { value = 0.10, tag = "A17" }
+
+[[option]]
+id = "A"
+name = "Tiny Tapeout TTSKY27a (Sky130)"
+tag = "A18"
+scores = { "Deadline fit" = 3, "Time to silicon" = 4, "Area fit" = 5, "Cost per useful mm2" = 5, "Packaging and boards" = 4, "Terms" = 2, "Programme risk" = 3, "PDK fit" = 5 }
+
+[[option]]
+id = "B"
+name = "ChipFoundry chipIgnite CI2705 (Sky130)"
+tag = "A18"
+scores = { "Deadline fit" = 4, "Time to silicon" = 4, "Area fit" = 3, "Cost per useful mm2" = 1, "Packaging and boards" = 5, "Terms" = 3, "Programme risk" = 4, "PDK fit" = 5 }
+
+[[option]]
+id = "C"
+name = "Tiny Tapeout TTSKY27b (Sky130)"
+tag = "A18"
+scores = { "Deadline fit" = 5, "Time to silicon" = 2, "Area fit" = 5, "Cost per useful mm2" = 5, "Packaging and boards" = 4, "Terms" = 2, "Programme risk" = 3, "PDK fit" = 5 }
+
+[[option]]
+id = "D"
+name = "Tiny Tapeout TTIHP27a (IHP SG13G2)"
+tag = "A18"
+scores = { "Deadline fit" = 1, "Time to silicon" = 5, "Area fit" = 5, "Cost per useful mm2" = 4, "Packaging and boards" = 4, "Terms" = 1, "Programme risk" = 4, "PDK fit" = 1 }
+excluded = "closes 2027-03-08, before the GDS-ready date; different PDK from the project; IHP chips are on loan and cannot be sold"
+
+[[option]]
+id = "E"
+name = "Cadence and SkyWater open MPW (Sky130)"
+tag = "A18"
+scores = { "Deadline fit" = 1, "Time to silicon" = 1, "Area fit" = 3, "Cost per useful mm2" = 1, "Packaging and boards" = 2, "Terms" = 2, "Programme risk" = 1, "PDK fit" = 5 }
+excluded = "no run after the 2026-01-16 deadline found on 2026-12-14"

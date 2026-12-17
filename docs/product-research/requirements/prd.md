@@ -2,7 +2,7 @@
 
 | Document | Version | Status | Date | Owner |
 | --- | --- | --- | --- | --- |
-| LIR-PR-PRD | 1.0 | Approved | 2026-12-15 | requirements-engineer |
+| LIR-PR-PRD | 1.1 | Draft | 2026-12-15 | requirements-engineer |
 
 **Product:** LIR, an 8x8 thermopile-array sensor SoC (kind SoC, not an NPU) for smart-building occupancy and people count (IDEA-01), with an overheat alarm on the same pipeline (IDEA-02)
 **Accountable:** chief-architect
@@ -10,11 +10,11 @@
 
 ## 1. Product overview and scope
 
-**Problem.** Today's 8x8 thermal sensors output raw temperatures only, so every host runs its own presence and counting firmware; only a finished doorway node counts people on the device, at 80 to 90% [S5]. Building and appliance OEMs want the answer (occupied, how many, overheated) over the same plain I2C link they already use (LIR-PR-MRD vision, MR-001, MR-002, MR-004, MR-005).
+**Problem.** Today's 8x8 thermal sensors output raw temperatures only, so every host runs its own presence and counting firmware; only a finished node, COMP-milesight-vs351 (PIR presence plus a thermopile, counts over LoRaWAN), counts people on the device, with detection rates of up to 95% for multiple people and up to 99% for one person (BM-13, BM-31) [S5]. Building and appliance OEMs want the answer (occupied, how many, overheated) over the same plain I2C link they already use (LIR-PR-MRD vision, MR-001, MR-002, MR-004, MR-005).
 
 **Product.** LIR is a thermal sensor SoC that reads an 8x8 thermopile array, calibrates it per pixel and reports presence, people count, hot-spot alarm and an optional calibrated frame over I2C with an interrupt pin. The production product is a two-die module (partner thermopile die plus the LIR SoC) sold to HVAC, building-automation and appliance OEMs at a USD 12 ASP target [S4]. The pilot is a digital-only die on the Sky130 open PDK through Tiny Tapeout TTSKY27a [S3]: readout control, calibration, presence and count, and the I2C target, with the thermopile array, analog front end, ADC and calibration flash off-chip on a carrier board (RISK-008).
 
-**MVP scale.** The MRD declares the first product scaled down from Panasonic Grid-EYE as market reference [S1]: the pilot removes the front end and ADC and relaxes accuracy to ±3 °C (WL-05); production keeps parity at ±2.5 °C (WL-16) and a noise floor of 0.25 K (WL-06) [S1][S2]. Rows scaled for the pilot say so in the SRS (`LIR-PR-SRS`, section 3).
+**MVP scale.** The MRD declares the first product scaled down from Panasonic Grid-EYE as market reference [S1]: the pilot removes the front end and ADC and relaxes accuracy to ±3 °C (WL-05); production holds a ±2.5 °C limit (WL-16), equal to the reference part's typical value and so not a parity claim, and a noise floor of 0.25 K (WL-06), which the reference part and MLX90642 already beat (BM-22, BM-10) [S1][S2][S5]. Rows scaled for the pilot say so in the SRS (`LIR-PR-SRS`, section 3).
 
 **Scope.**
 
@@ -56,7 +56,7 @@ Every Must MR appears in a use case: MR-001 UC-1, MR-002 UC-2, MR-003 and MR-014
 | PR-003 | The product shall report the exact number of people for 0 to 5 people at ceiling mount 2.5 to 3 m on WL-03 [S2]. | MR-002 | Must | Exact-count rate >= 90% on the recorded test set of PR-021 [S2] |
 | PR-004 | The product shall run the full calibration, presence and count pipeline at 10 frames/s without dropping a frame on WL-04 [S2]. | MR-002 | Must | Frames processed on-chip >= 10 frames/s [S2] |
 | PR-005 | A pilot tile shall output a calibrated 8x8 frame in 0.25 °C steps over 0 to 100 °C on WL-05 [S2]. | MR-003 | Must | Absolute accuracy within ±3 °C against a reference blackbody [S2] |
-| PR-006 | The production product shall output a calibrated 8x8 frame over 0 to 80 °C with the accuracy of the 8x8 reference part on WL-16 [S2][S5]. | MR-003, MR-014 | Must | Absolute accuracy within ±2.5 °C against a reference blackbody [S2] |
+| PR-006 | The production product shall output a calibrated 8x8 frame over 0 to 80 °C on WL-16, within a limit equal to the typical accuracy of the 8x8 reference part [S2][S5]. | MR-003, MR-014 | Must | Absolute accuracy within ±2.5 °C against a reference blackbody [S2] |
 | PR-007 | The product shall raise the overheat alarm and the hottest-pixel index within 1 s of an object crossing the threshold on WL-07 [S2]. | MR-004 | Must | Latency from threshold crossing to alarm <= 1 s [S2] |
 | PR-008 | The product shall raise no false overheat alarm in normal appliance operation on WL-08 [S2]. | MR-004 | Must | False alarms <= 1 per 1000 h over the recorded appliance cycles [S2] |
 | PR-009 | The product shall present an I2C target with an interrupt pin through which a host reads frames and results on WL-12 [S2]. | MR-005 | Must | pass: a host driver reads the frame, the count and the flags over I2C and receives the interrupt on a presence, count or alarm event |
@@ -115,7 +115,7 @@ All MRs from MR-001 to MR-017 [S1] are covered by a PR; no Must MR is left to an
 - [S2] `docs/product-research/concept/workload-catalogue.md` (LIR-PR-WORKLOAD-CATALOGUE), read 2026-12-15: WL-01 to WL-16 metrics and targets (its assumptions A1 to A16 set by the product manager in S1 and S2).
 - [S3] `docs/product-research/concept/nre-cost-model.md` (LIR-PR-NRE-COST-MODEL), read 2026-12-15: TTSKY27a, earlier 3x2 estimate (superseded for the block shape by [S6]), May 2027 deadline; from Tiny Tapeout `tile_sizes.yaml` https://github.com/TinyTapeout/tt-support-tools/blob/main/tech/sky130A/tile_sizes.yaml.
 - [S4] `docs/product-research/concept/business-case.md` (LIR-PR-BUSINESS-CASE), read 2026-12-15: ASP USD 12, unit cost USD 7, margin USD 5 per module.
-- [S5] `docs/product-research/competition/benchmarks.md` (LIR-PR-BENCHMARKS), read 2026-12-15: BM-02 accuracy ±2.5 °C for COMP-panasonic-grid-eye-amg8833, BM-04 USD 18.43 at 1000, BM-09 USD 28.40 at 100, BM-13 doorway counting 80 to 90% for COMP-milesight-vs351 (Low confidence).
+- [S5] `docs/product-research/competition/benchmarks.md` (LIR-PR-BENCHMARKS), read 2026-12-15: BM-02 accuracy ±2.5 °C for COMP-panasonic-grid-eye-amg8833, BM-04 USD 18.43 at 1000, BM-09 USD 28.40 at 100, BM-13 and BM-31 detection rates of up to 95% (multiple people) and up to 99% (single person) for COMP-milesight-vs351 (Low confidence), BM-02 a typical value with no stated conditions, BM-22 Grid-EYE NETD 0.16 K typ at 10 frames/s, BM-10 MLX90642 NETD 0.179 K restated; ECO-001 revision.
 - [S6] `docs/product-research/requirements/ppa-budget.md` (LIR-PR-PPA-BUDGET) and ADR-0001, read 2026-12-15: pilot on an 8x2 block of 16 tiles in 1 slot (user choice 2026-12-15), 0.1867 mm2 usable at 60% utilisation, estimate 0.0647 mm2.
 
 ## Assumptions
@@ -136,3 +136,4 @@ All MRs from MR-001 to MR-017 [S1] are covered by a PR; no Must MR is left to an
 | 0.3 | 2026-12-15 | requirements-engineer | Pilot block changed to 8x2 of 16 tiles (user decision, ADR-0001); PR-026 area value and release criteria updated |
 | 0.4 | 2026-12-15 | requirements-engineer | Review fixes: open issues given due gates G3 and G8 instead of G2 |
 | 1.0 | 2026-12-15 | gate-reviewer; change control accepted by user | Approved for G2 |
+| 1.1 | 2026-12-15 | chief-architect | ECO-001 (ADR-0006): VS351 count figure corrected to the datasheet detection rates (BM-13, BM-31); "parity" wording removed from the MVP note and PR-006 (reference accuracy is typical, not a limit); noise note added; [S5] refreshed. No PR value or acceptance criterion changed |

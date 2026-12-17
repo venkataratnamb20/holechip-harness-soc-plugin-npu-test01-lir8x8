@@ -2,7 +2,7 @@
 
 | Document | Version | Status | Date | Owner |
 | --- | --- | --- | --- | --- |
-| LIR-PR-BUSINESS-CASE | 2.0 | Approved | 2026-12-15 | product-manager |
+| LIR-PR-BUSINESS-CASE | 2.1 | Draft | 2026-12-15 | product-manager |
 
 **As of:** 2026-12-15 (current). **Business model:** commercial (module sales). **Pilot:** open-shuttle, Sky130, Tiny Tapeout TTSKY27a.
 Inputs: `LIR-PR-IDEATION` [S1], `LIR-PR-MARKET-SIZING` [S2], `LIR-PR-WORKLOAD-CATALOGUE` [S3], `LIR-PR-NRE-COST-MODEL` [S4], `LIR-PRG-RISK-REGISTER` [S5]; all passed `npu-trace validate` on 2026-12-14.
@@ -50,13 +50,15 @@ Copied from `LIR-PR-MARKET-SIZING` [S2]; confidence Low.
 
 ## Competition summary
 
-From the S2 competitive brief [S10] and scorecard [S9]:
+From the S2 competitive brief [S10] and scorecard [S9], as corrected under ECO-001 from the vendor datasheets read on 2026-12-15 [S11]:
 
-- Twelve products are listed and seven scored; every competitor row is Medium or Low confidence [S10].
-- No sensor component (COMP-panasonic-grid-eye-amg8833, COMP-melexis-mlx90640, COMP-melexis-mlx90642, COMP-heimann-sensor-htpa8x8d, COMP-omron-d6t-44l-06, COMP-eps-global-paf9701c1) outputs presence, count or alarm; they all score 1 on on-sensor answers against OURS 8 [S9]. The only on-device counter is a finished node, COMP-milesight-vs351, at 6 [S9], claiming 80 to 90% doorway count accuracy [S10].
-- On accuracy LIR now scores 4 from the production target WL-16, parity with COMP-panasonic-grid-eye-amg8833 at 4 and behind 10 for COMP-melexis-mlx90640 [S9]. LIR trails on noise (5.8 against 10 for COMP-melexis-mlx90642), frame rate (7 against 9) and openness and ecosystem (5 against 8) [S9]. The pilot accuracy (WL-05, ±3 °C) is MVP scaling; the production target of ±2.5 °C (WL-16) [S3] is what the scorecard now rates.
+- Twelve products are listed and seven scored. Confidence is now High for COMP-melexis-mlx90642 (and the unscored COMP-melexis-mlx90641), Medium for COMP-panasonic-grid-eye-amg8833, COMP-heimann-sensor-htpa8x8d, COMP-melexis-mlx90640, COMP-omron-d6t-44l-06 and COMP-milesight-vs351, and Low for the rest [S10].
+- No sensor component (COMP-panasonic-grid-eye-amg8833, COMP-melexis-mlx90640, COMP-melexis-mlx90642, COMP-heimann-sensor-htpa8x8d, COMP-omron-d6t-44l-06, COMP-eps-global-paf9701c1) documents a presence, count or alarm output; they all score 1 on on-sensor answers against OURS 8 [S9][S11]. The Grid-EYE has an INT pin whose function its datasheet does not describe [S11]. The only on-device counter is a finished node, COMP-milesight-vs351, at 6: it uses PIR for presence and states detection rates of up to 95% (multiple people) and up to 99% (single person); the earlier 80 to 90% figure is not in its datasheet [S10][S11].
+- Accuracy: LIR scores 4 from the production limit of ±2.5 °C (WL-16) [S3][S9]. Grid-EYE states a typical ±2.5 °C with no conditions, so the equal scores are not parity of claims; COMP-melexis-mlx90640 and COMP-melexis-mlx90642 state ±1.5 °C pixel accuracy in zone 1 and score 6.7 [S9][S11].
+- Noise: the LIR target of 0.25 K NETD at 10 frames/s (WL-06) trails Grid-EYE at 0.16 K typ (centre 4 pixels) and COMP-melexis-mlx90642 at 0.179 K restated from its table average; LIR scores 6.4 against 10 and 8.9 [S9][S11]. LIR also trails on frame rate (7 against 9) and openness and ecosystem (5 against 8) [S9].
+- Power: COMP-melexis-mlx90642 sleeps at 2 µA typ, about 6.6 µW at 3.3 V, which undercuts the LIR sleep target of 20 µW (WL-11); the two are not like for like because LIR keeps state in sleep, but sleep power is no longer a claim LIR can make [S10][S11]. Grid-EYE sleeps at 0.2 mA typ [S11]. In normal operation MLX90642 draws 92.4 mW typ against the 5 mW LIR target [S10].
 - Price: distributor listings of USD 18.43 at 1000 (COMP-panasonic-grid-eye-amg8833) and USD 28.40 at 100 (COMP-melexis-mlx90640) sit above the USD 12 ASP [S10][S2]; on the scorecard this is parity, 7 against 6.5 [S9].
-- Threats: Melexis moving down-market with better noise; Grid-EYE as the price and accuracy anchor; finished counting nodes such as COMP-milesight-vs351 [S10].
+- Threats: COMP-melexis-mlx90642 with better noise and accuracy on High-confidence evidence; Grid-EYE as the price, noise and host-compatibility anchor; finished counting nodes such as COMP-milesight-vs351, which is result-only de facto [S10].
 
 ## Costs
 
@@ -98,19 +100,30 @@ S1 and S2 risks filed by the program manager on 2026-12-15 [S5]:
 - RISK-011: Tiny Tapeout Sky130 commercial-use terms and digital tile price unconfirmed [S4].
 - RISK-012: production payback exceeds five years in the base case (Value scenarios).
 - RISK-013: the scorecard lead rests on one criterion scored from Low-confidence targets [S9].
-- RISK-014: LIR trails Melexis on accuracy and noise; WL-16 depends on an undesigned front end [S9].
+- RISK-014: LIR trails Melexis on accuracy and noise; WL-16 depends on an undesigned front end [S9]. ECO-001 widens it: the noise target also trails Grid-EYE (0.16 K typ against 0.25 K) [S11].
 - RISK-015: the USD 12 ASP is a target and the USD 7 unit cost is unquoted [S4].
-- RISK-016: the privacy lead rests on the absence of a competitor counter-example [S9].
-- RISK-017: no competitor row has High confidence, so the scorecard may move [S10].
+- RISK-016: the privacy lead rests on the absence of a competitor counter-example [S9]. ECO-001 found one in part: COMP-milesight-vs351 is result-only de facto, so the lead holds only against sensor components [S10][S11].
+- RISK-017: competitor figures may move the scorecard [S10]. After ECO-001 COMP-melexis-mlx90642 is High confidence and places 2 and 3 are 0.01 apart [S9]; the Grid-EYE INT pin function and pixel register format remain open [S11]. The register update is the program manager's.
 
 ## S2 refresh
 
 - Refreshed on 2026-12-15 from the competitive brief `docs/product-research/competition/competitive-brief.md` [S10] and the scorecard `docs/product-research/competition/scorecard.md` [S9].
-- Weighted totals (edge profile, adjusted for evidence confidence): OURS 4.86 (raw 6.95 at Low confidence, multiplier 0.70) [S9]; COMP-melexis-mlx90642 4.13 and COMP-panasonic-grid-eye-amg8833 3.98 (Medium, 0.85) [S9]. Under the Embedded weight profile OURS stays first at 5.06 against 4.59 for COMP-panasonic-grid-eye-amg8833 [S9].
-- The scorecard was regenerated after OURS accuracy was rescored from the production target WL-16; accuracy is now parity with COMP-panasonic-grid-eye-amg8833 (4 against 4) [S9]. The lead still rests on one criterion: on-sensor answers, weight 0.25, OURS 8 against 6 for COMP-milesight-vs351 and 1 for every sensor component [S9]. Without it OURS is not ahead of the best sensors [S10].
-- Positioning: the first thermal-array part that answers presence, count and overheat on the sensor over I2C, so the host never runs thermal analytics or sees a frame unless it asks; priced below the 8x8 reference. LIR does not claim accuracy or noise leadership [S10].
+- Weighted totals after ECO-001 (edge profile, adjusted for evidence confidence) [S9]:
+
+  | Rank | Product | Raw total | Confidence | Adjusted total |
+  | --- | --- | --- | --- | --- |
+  | 1 | OURS | 7.02 | Low (0.70) | 4.91 [S9] |
+  | 2 | COMP-melexis-mlx90642 | 4.50 | High (1.00) | 4.50 [S9] |
+  | 3 | COMP-panasonic-grid-eye-amg8833 | 5.29 | Medium (0.85) | 4.49 [S9] |
+  | 4 | COMP-milesight-vs351 | 5.07 | Medium (0.85) | 4.31 [S9] |
+  | 5 | COMP-heimann-sensor-htpa8x8d | 4.69 | Medium (0.85) | 3.99 [S9] |
+
+  Under the Embedded weight profile OURS stays first at 5.10 against 5.01 for COMP-panasonic-grid-eye-amg8833 [S9]. Places 2 and 3 are 0.01 apart and flip with small input changes [S10].
+- ECO-001 corrections from the vendor datasheets [S11]: Grid-EYE now has a published NETD (0.16 K typ at 10 frames/s) and leads noise; Melexis accuracy and noise were restated from headlines to table values (±1.5 °C pixel accuracy; MLX90642 0.179 K at 10 frames/s); MLX90642 power is 92.4 mW typ and its sleep 2 µA typ; the VS351 figures are PIR presence and "up to" 95% and 99% detection rates. The lead still rests on one criterion: on-sensor answers, weight 0.25, OURS 8 against 6 for COMP-milesight-vs351 and 1 for every sensor component [S9]. Without it OURS (6.69) is level with Grid-EYE (6.72) on the re-weighted remaining criteria [S10].
+- Gaps LIR must accept: the 0.25 K NETD target (WL-06) trails Grid-EYE (0.16 K) and MLX90642 (0.179 K); the ±2.5 °C limit (WL-16) trails Melexis ±1.5 °C pixel accuracy and is not parity with Grid-EYE's typical ±2.5 °C; the MLX90642 sleep of 2 µA undercuts the 20 µW LIR sleep target [S10][S11].
+- Positioning: the first thermal-array sensor component that answers presence, count and overheat on the sensor over I2C, and can run as a result-only I2C sensor component, so the host never runs thermal analytics or sees a frame unless it asks; priced below the 8x8 reference. LIR does not claim accuracy, noise or sleep-power leadership, nor accuracy parity with Grid-EYE [S10].
 - What changed: pilot condition 1 is met, since the scorecard shows every competing sensor component leaves presence and counting to the host [S9]. Production accuracy is tightened to ±2.5 °C (WL-16, MR-014) [S3]. MRD needs MR-014 to MR-017 were added (accuracy parity, published test set, host driver, faster readout). The die-agnostic supply differentiator was dropped because S2 found no raw-output die source [S10], which raises the die-supply risk. Distributor prices of USD 18.43 and USD 28.40 [S10] support the USD 12 ASP as competitive but do not change the market sizing or the value scenarios; the base case still pays back in 6.5 years [S2][S4].
-- Recommendation: unchanged in kind (pilot and production both Go with conditions), with the conditions updated below.
+- Recommendation: unchanged in kind (pilot and production both Go with conditions). ECO-001 moves the totals but not the leader, and leaves the value scenarios unchanged; it weakens the privacy claim and makes noise a production gap, recorded in production condition 3 below [S9][S11].
 
 ## Recommendation
 
@@ -122,7 +135,7 @@ S1 and S2 risks filed by the program manager on 2026-12-15 [S5]:
 - **Production: Go with conditions** (decided after the pilot, not at G1).
   1. OEM interviews support a building attach rate of at least 10% and an ASP of at least USD 12 ([A2] and [A3] of `LIR-PR-MARKET-SIZING`).
   2. A partner die quote and package estimate give a unit cost of at most USD 7 [S4], with at least one named raw-output thermopile die source (none found in S2 [S10]).
-  3. The production front end reaches the WL-16 accuracy of ±2.5 °C [S3] in the S3 PPA and front-end feasibility study.
+  3. The production front end reaches the WL-16 accuracy of ±2.5 °C and the WL-06 NETD of 0.25 K [S3] in the front-end feasibility study, and that study states how far the noise target trails Grid-EYE's 0.16 K [S11].
   4. With those, the recomputed payback is at most 5 years of year-3 SOM volume [A2].
 
 ## Sources
@@ -135,8 +148,9 @@ S1 and S2 risks filed by the program manager on 2026-12-15 [S5]:
 - [S6] pmarketresearch, "Worldwide industrial use and consumer electronics thermopile infrared array sensors market research", updated 2026-06-12, retrieved 2026-12-14: USD 564.5 M in 2025, CAGR 9.28% to 2032; Smart Building and HVAC application. https://pmarketresearch.com/worldwide-industrial-use-and-consumer-electronics-thermopile-infrared-array-sensors-market-research/
 - [S7] Tiny Tapeout, analog specifications page, retrieved 2026-12-14: EUR 70 per tile (analog minimum EUR 140). https://tinytapeout.com/specs/analog/
 - [S8] Tiny Tapeout, shuttle runs page, retrieved 2026-12-14: TTSKY27a submission May 2027, estimated shipping November 2027; dates are estimates. https://www.tinytapeout.com/runs
-- [S9] Project file `docs/product-research/competition/scorecard.md` (LIR-PR-SCORECARD), read 2026-12-15 (regenerated version): adjusted totals OURS 4.86 (raw 6.95, Low, 0.70), COMP-melexis-mlx90642 4.13, COMP-panasonic-grid-eye-amg8833 3.98; Embedded profile OURS 5.06, COMP-panasonic-grid-eye-amg8833 4.59; on-sensor answers weight 0.25, OURS 8, COMP-milesight-vs351 6, sensor components 1; accuracy OURS 4 (from WL-16), COMP-panasonic-grid-eye-amg8833 4, COMP-melexis-mlx90640 10; noise 5.8 against 10; frame rate 7 against 9; openness 5 against 8; cost 7 against 6.5.
-- [S10] Project file `docs/product-research/competition/competitive-brief.md` (LIR-PR-COMPETITIVE-BRIEF), read 2026-12-15: twelve products listed, seven scored; no sensor component outputs presence, count or alarm; COMP-milesight-vs351 claims 80 to 90% doorway count accuracy; distributor prices USD 18.43 at 1000 and USD 28.40 at 100; no raw-output die source and no result-only mode found; recommended positioning.
+- [S9] Project file `docs/product-research/competition/scorecard.md` (LIR-PR-SCORECARD), ECO-001 revision read 2026-12-15: adjusted totals OURS 4.91 (raw 7.02, Low, 0.70), COMP-melexis-mlx90642 4.50 (raw 4.50, High, 1.00), COMP-panasonic-grid-eye-amg8833 4.49 (raw 5.29, Medium, 0.85), COMP-milesight-vs351 4.31 (raw 5.07), COMP-heimann-sensor-htpa8x8d 3.99 (raw 4.69); Embedded profile OURS 5.10, COMP-panasonic-grid-eye-amg8833 5.01; on-sensor answers weight 0.25, OURS 8, COMP-milesight-vs351 6, sensor components 1; accuracy OURS 4, COMP-panasonic-grid-eye-amg8833 4, Melexis 6.7; noise OURS 6.4, Grid-EYE 10, MLX90642 8.9; frame rate 7 against 9; openness 5 against 8; cost 7 against 6.5.
+- [S10] Project file `docs/product-research/competition/competitive-brief.md` (LIR-PR-COMPETITIVE-BRIEF), ECO-001 revision read 2026-12-15: twelve products listed, seven scored; confidence two High (MLX90641, MLX90642), five Medium, five Low; places 2 and 3 a tie 0.01 apart; without on-sensor answers OURS 6.69 against Grid-EYE 6.72; no sensor component outputs presence, count or alarm; COMP-milesight-vs351 PIR presence, detection rates up to 95% and 99%, result-only de facto; MLX90642 power 92.4 mW typ; OURS targets 5 mW power and 20 µW sleep; distributor prices USD 18.43 at 1000 and USD 28.40 at 100; no raw-output die source found; recommended positioning without accuracy, noise or parity claims.
+- [S11] Project file `docs/research/datasheet-verification-2026-12-15.md`, read 2026-12-15: seven vendor datasheets checked; Grid-EYE NETD typ 0.16 K at 10 fps (centre 4 pixels), accuracy typ ±2.5 °C without conditions, sleep 0.2 mA typ, INT pin function not described; MLX90640 and MLX90642 pixel accuracy ±1.5 °C zone 1; MLX90642 NETD table average 0.08 K at 2 Hz (0.179 K at 10 fps restated), IDD 28 mA typ, sleep 2 µA typ (6.6 µW at 3.3 V); VS351 PIR presence, detection up to 95% and 99%, no frame interface; 80 to 90% VS351 figure not in its datasheet.
 
 ## Assumptions
 
@@ -155,3 +169,4 @@ S1 and S2 risks filed by the program manager on 2026-12-15 [S5]:
 | 1.2 | 2026-12-15 | product-manager | S3 back-propagation: pilot quoted as 4x2 (8 tiles), USD 218.54 K (ADR-0001); production NRE unchanged under the 6 mm2 die cap (ADR-0003) |
 | 1.3 | 2026-12-15 | product-manager | User decision: pilot 8x2 (16 tiles), USD 219.31 K; production die cap 16 mm2 with 5.0 mm2 planning die (ADR-0001, ADR-0003) |
 | 2.0 | 2026-12-15 | gate-reviewer; change control accepted by user | Approved for G2 |
+| 2.1 | 2026-12-15 | product-manager | ECO-001, from `docs/research/datasheet-verification-2026-12-15.md`: competition summary and S2 refresh updated to the revised scorecard (OURS 4.91, MLX90642 4.50 High, Grid-EYE 4.49); corrected VS351, Grid-EYE and Melexis facts; noise, accuracy and sleep-power gaps stated; RISK-014, RISK-016, RISK-017 notes; production condition 3 adds WL-06; [S11] added |

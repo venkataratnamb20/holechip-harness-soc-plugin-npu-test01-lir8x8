@@ -2,16 +2,17 @@
 
 | Document | Version | Status | Date | Owner |
 | --- | --- | --- | --- | --- |
-| LIR-PR-BENCHMARKS | 2.0 | Approved | 2026-12-15 | competitive-analyst |
+| LIR-PR-BENCHMARKS | 2.1 | Draft | 2026-12-15 | competitive-analyst |
 
 Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) · As of: 2026-12-15
 
 ## Method
 
-- No public benchmark suite covers thermal-array presence, counting or temperature accuracy: MLPerf Tiny has no thermal or infrared task, and its person-detection task uses visible-light images (`workload-catalogue.md`, its [S1]). So every row is a vendor or distributor claim, normalised to the `WL-` use-case rows, and the Scenario column is `n/a`.
+- No public benchmark suite covers thermal-array presence, counting or temperature accuracy: MLPerf Tiny has no thermal or infrared task, and its person-detection task uses visible-light images (`workload-catalogue.md`, its [S1]). So every row is a vendor datasheet value or a distributor claim, normalised to the `WL-` use-case rows, and the Scenario column is `n/a`.
 - Each row keeps the raw Result and Unit as the source gives them. Normalized restates the result on the basis of the matching `WL-` row, or is `n/a` when the conditions differ.
-- Derived values carry an `[A#]` naming their inputs. NETD is restated from the vendor's frame rate to 10 frames/s by a first-order rule [A3].
-- Confidence: Medium = vendor claim without full conditions; Low = distributor or third-party figure, an estimate, a restated value or a figure the vendor labels "estimated". Scaling or combining conditions lowers a row one level.
+- Derived values carry an `[A#]` naming their inputs. NETD is restated from the vendor's frame rate to 10 frames/s by a first-order rule [A3]; the pixel population behind each NETD figure is stated in [A7].
+- ECO-001 (2026-12-15): rows BM-01 to BM-03, BM-05 to BM-08, BM-10, BM-11 and BM-13 were corrected from the vendor datasheets read on 2026-12-15 (`docs/research/datasheet-verification-2026-12-15.md`) and BM-22 to BM-31 were added; BM-02, BM-11 and BM-13 changed meaning, so read their text again.
+- Confidence: High = vendor datasheet with stated conditions and no scaling; Medium = datasheet value without full conditions, or a datasheet value scaled once; Low = distributor or third-party figure, an estimate, a vendor figure labelled "estimated", an "up to" bound, or a restated value from a third-party-hosted or old copy. Scaling or combining conditions lowers a row one level.
 - `OURS` rows are modelled targets from the workload catalogue, not measurements; their Source is the `WL-` or `MR-` row and Confidence is Low until an S4 model or silicon backs them.
 - Power: sensor-module figures include the thermopile die; `OURS` power excludes it (WL-10), so power rows are not compared one to one [A2].
 
@@ -29,19 +30,19 @@ Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) ·
 
 | ID | Product | Benchmark | Model | Precision | Scenario | Result | Unit | Normalized | Normalized unit | Source | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BM-01 | COMP-panasonic-grid-eye-amg8833 | Vendor page: selectable frame rate (WL-04 basis) | n/a | n/a | n/a | 10 | frames/s | 10 [A1] | frames/s | [S1] | Medium |
-| BM-02 | COMP-panasonic-grid-eye-amg8833 | Distributor listing: object temperature accuracy, high gain 0 to 80 °C (WL-05 basis) | n/a | n/a | n/a | 2.5 | degC | n/a | n/a | [S3] | Low |
-| BM-03 | COMP-panasonic-grid-eye-amg8833 | Derived supply power incl. sensor die, 3.3 V x 4.5 mA (WL-10 basis) | n/a | n/a | n/a | 15 | mW | n/a | n/a | [S2] [A2] | Low |
+| BM-01 | COMP-panasonic-grid-eye-amg8833 | Vendor datasheet: selectable frame rate, 1 or 10 typ (WL-04 basis) | n/a | n/a | n/a | 10 | frames/s | 10 [A1] | frames/s | [S25] | Medium |
+| BM-02 | COMP-panasonic-grid-eye-amg8833 | Vendor datasheet: object temperature accuracy, typical value (not a limit), high gain 0 to 80 °C, no conditions stated (WL-05 basis) | n/a | n/a | n/a | 2.5 | degC | n/a | n/a | [S25] | Medium |
+| BM-03 | COMP-panasonic-grid-eye-amg8833 | Derived supply power incl. sensor die, 3.3 V x 4.5 mA typ normal mode, frame rate not stated (WL-10 basis) | n/a | n/a | n/a | 15 | mW | n/a | n/a | [S25] [A2] | Low |
 | BM-04 | COMP-panasonic-grid-eye-amg8833 | Distributor price at 1000 units, tape and reel (MR-006 basis) | n/a | n/a | n/a | 18.43 | USD | 18.43 [A4] | USD | [S20] | Low |
-| BM-05 | COMP-heimann-sensor-htpa8x8d | Vendor overview: NETD (estimated) at 1 Hz (WL-06 basis) | n/a | 16-bit ADC | n/a | 0.1 | K | 0.316 [A3] | K | [S4] | Low |
+| BM-05 | COMP-heimann-sensor-htpa8x8d | Vendor overview Rev.03: NETD (estimated) at 1 Hz (WL-06 basis) | n/a | 16-bit ADC | n/a | 0.1 | K | 0.316 [A3] | K | [S4] | Low |
 | BM-06 | COMP-heimann-sensor-htpa8x8d | Derived supply power incl. sensor die, 3.3 V x 4 mA (WL-10 basis) | n/a | 16-bit ADC | n/a | 13 | mW | n/a | n/a | [S4] [A2] | Low |
-| BM-07 | COMP-melexis-mlx90640 | Vendor page: NETD (RMS) at 1 Hz, 32x24 (WL-06 basis) | n/a | n/a | n/a | 0.1 | K | 0.316 [A3] | K | [S8] | Low |
-| BM-08 | COMP-melexis-mlx90640 | Derived supply power bound incl. sensor die, 3.3 V x below 23 mA (WL-10 basis) | n/a | n/a | n/a | <76 | mW | n/a | n/a | [S9] [A2] | Low |
+| BM-07 | COMP-melexis-mlx90640 | Vendor datasheet Table 14: NETD average at 1 Hz, BAA 110° FOV, all pixels, To = Ta = 25 °C; headline 0.1 K is the best-case minimum (WL-06 basis) | n/a | n/a | n/a | 0.14 | K | 0.443 [A3] | K | [S9] | Low |
+| BM-08 | COMP-melexis-mlx90640 | Derived supply power typ incl. sensor die, 3.3 V x 20 mA typ (max 25 mA = 82.5 mW; feature list says below 23 mA) (WL-10 basis) | n/a | n/a | n/a | 66 | mW | n/a | n/a | [S9] [A2] | Low |
 | BM-09 | COMP-melexis-mlx90640 | Distributor price at 100 units (MR-006 basis) | n/a | n/a | n/a | 28.4 | USD | 28.4 [A4] | USD | [S21] | Low |
-| BM-10 | COMP-melexis-mlx90642 | Vendor press release: NETD at 2 Hz, 32x24 (WL-06 basis) | n/a | n/a | n/a | 0.065 | K | 0.145 [A3] | K | [S13] | Low |
-| BM-11 | COMP-omron-d6t-44l-06 | Application note: accuracy max at Tx 45 °C, Ta 45 °C, 5 V (WL-05 basis) | n/a | n/a | n/a | 3 | degC | n/a | n/a | [S14] | Low |
+| BM-10 | COMP-melexis-mlx90642 | Vendor datasheet Table 21: NETD average at 2 Hz, BCA 110° FOV, all pixels, To = 30 °C, Ta = 25 °C; headline 65 mK is the best-case minimum (WL-06 basis) | n/a | n/a | n/a | 0.08 | K | 0.179 [A3] | K | [S26] | Medium |
+| BM-11 | COMP-omron-d6t-44l-06 | Vendor brochure: accuracy max at Tx/Ta 25/25, 45/25 and 45/45 °C, 5 V; ±3.0 °C max applies only at Tx 25 °C, Ta 45 °C (WL-05 basis) | n/a | n/a | n/a | 1.5 | degC | n/a | n/a | [S14] | Medium |
 | BM-12 | COMP-eps-global-paf9701c1 | Breakout seller: accuracy, -20 to 380 °C range (WL-05 basis) | n/a | n/a | n/a | 1 | degC | n/a | n/a | [S15] | Low |
-| BM-13 | COMP-milesight-vs351 | Vendor datasheet: bidirectional doorway count accuracy, upper end of 80 to 90% (WL-03 basis) | n/a | n/a | n/a | 90 | % | n/a | n/a | [S23] | Low |
+| BM-13 | COMP-milesight-vs351 | Vendor datasheet: detection rate, multiple people, up to, 40 to 50 cm apart (WL-03 basis) | n/a | n/a | n/a | <=95 | % | n/a | n/a | [S23] | Low |
 | BM-14 | OURS | Target: presence detection rate, seated person at 3 m | Background subtraction | 16-bit fixed point | n/a | >=95 | % | n/a | n/a | WL-01, MR-001 | Low |
 | BM-15 | OURS | Target: exact people-count rate, 0 to 5 people | Threshold plus labelling | 16-bit fixed point | n/a | >=90 | % | n/a | n/a | WL-03, MR-002 | Low |
 | BM-16 | OURS | Target: production absolute temperature accuracy over 0 to 80 °C | Per-pixel calibration | 16-bit fixed point | n/a | 2.5 | degC | n/a | n/a | WL-16, MR-014 | Low |
@@ -50,40 +51,47 @@ Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) ·
 | BM-19 | OURS | Target: average SoC power, sensor die excluded | Production SoC | 16-bit | n/a | <=5 | mW | n/a | n/a | WL-10, MR-008 | Low |
 | BM-20 | OURS | Target: sleep power, state kept | Wake timer | n/a | n/a | <=20 | uW | <=0.02 [A6] | mW | WL-11, MR-008 | Low |
 | BM-21 | OURS | Target: module ASP | Two-die module | n/a | n/a | 12 | USD | n/a | n/a | MR-006 | Low |
+| BM-22 | COMP-panasonic-grid-eye-amg8833 | Vendor datasheet: NETD typ at 10 frames/s, 4 centre pixels (WL-06 basis) | n/a | n/a | n/a | 0.16 | K | 0.16 [A3] | K | [S25] | Medium |
+| BM-23 | COMP-panasonic-grid-eye-amg8833 | Vendor datasheet: NETD typ at 1 frame/s, 4 centre pixels (WL-06 basis) | n/a | n/a | n/a | 0.05 | K | 0.158 [A3] | K | [S25] | Low |
+| BM-24 | COMP-panasonic-grid-eye-amg8833 | Vendor datasheet: sleep current typ, output and reading not possible, 3.3 V (WL-11 basis) | n/a | n/a | n/a | 0.2 | mA | 0.66 [A2] | mW | [S25] | Medium |
+| BM-25 | COMP-melexis-mlx90642 | Derived supply power typ incl. sensor die, 3.3 V x 28 mA typ (WL-10 basis) | n/a | n/a | n/a | 92.4 | mW | n/a | n/a | [S26] [A2] | Medium |
+| BM-26 | COMP-melexis-mlx90642 | Vendor datasheet: sleep current typ (max 5 µA), frame lost (WL-11 basis) | n/a | n/a | n/a | 2 | uA | 6.6 [A2] | uW | [S26] | Medium |
+| BM-27 | COMP-melexis-mlx90640 | Vendor datasheet Table 14: NETD average at 1 Hz, BAB 55° FOV, all pixels, To = Ta = 25 °C (WL-06 basis) | n/a | n/a | n/a | 0.25 | K | 0.791 [A3] | K | [S9] | Low |
+| BM-28 | COMP-melexis-mlx90640 | Vendor datasheet: pixel absolute accuracy, zone 1, BAA, frame ±1 °C plus non-uniformity ±0.5 °C, settled isothermal, Ta 0 to 50 °C, To 0 to 100 °C (WL-05 basis) | n/a | n/a | n/a | 1.5 | degC | n/a | n/a | [S9] | Medium |
+| BM-29 | COMP-melexis-mlx90642 | Vendor datasheet: pixel absolute accuracy, zone 1, BCA, frame ±1 °C plus ±0.5 °C, settled isothermal, Ta 0 to 50 °C, To 0 to 75 °C (WL-05 basis) | n/a | n/a | n/a | 1.5 | degC | n/a | n/a | [S26] | High |
+| BM-30 | COMP-omron-d6t-44l-06 | Vendor brochure: NETD, sampling rate not stated (WL-06 basis) | n/a | n/a | n/a | 0.14 | K | n/a | n/a | [S14] | Medium |
+| BM-31 | COMP-milesight-vs351 | Vendor datasheet: detection rate, single person, up to (WL-01 basis) | n/a | n/a | n/a | <=99 | % | n/a | n/a | [S23] | Low |
 
 ## Not comparable yet
 
-- Presence and count (BM-14, BM-15): no competitor component publishes a presence or count result. Panasonic, Melexis, Heimann and Omron sensors output temperatures and leave analytics to the host [S1], [S8], [S24]. BM-13 is a finished doorway-counting node (bidirectional crossings, 2.7 m mount, an 80 to 90% range) and not the WL-03 room count of 0 to 5 people, so Normalized stays `n/a`.
-- Accuracy (BM-02, BM-11, BM-12 against BM-16): ranges and conditions differ (0 to 80 °C high gain, a 45 °C test point, -20 to 380 °C) from WL-16's 0 to 80 °C (pilot WL-05 is ±3 °C over 0 to 100 °C), and one is a seller's claim, so the figures are shown side by side but not restated.
-- Power (BM-03, BM-06, BM-08 against BM-19): competitor values include the thermopile die and are derived from supply current at unstated frame rate; WL-10 excludes the sensor die [A2]. Sleep power (BM-20) has no competitor figure in any source read.
-- NETD (BM-05, BM-07, BM-10 against BM-17): vendor values are at 1 or 2 Hz and some are labelled "estimated" [S4]; the 10 frames/s restatement is first order [A3] and ignores the MLX90640 and MLX90642 resolution (32x24 pixels, each smaller). BM-17 is a production target; the pilot die has no front end (WL-06 note).
-- Grid-EYE and D6T NETD, and all HTPA16x16d, HTPA32x32d and MLX90641 rows, are not benchmarked: no stated NETD under conditions, or the source was a third-party listing (see `competitors.md` Gaps and conflicts).
+- Presence and count (BM-14, BM-15): no competitor component publishes a presence or count result. Panasonic, Melexis, Heimann and Omron sensors output temperatures and leave analytics to the host [S25], [S4], [S9], [S26], [S14]. BM-13 and BM-31 are a finished node's "detection rate" (up to 95% for multiple people, up to 99% for a single person, ceiling mount up to 3.0 m, PIR-assisted) and not the WL-03 room count of 0 to 5 people or the WL-01 seated-person rate, so Normalized stays `n/a` [S23]. The earlier "80 to 90%" doorway count claim is not in the datasheet and was removed.
+- Accuracy (BM-02, BM-11, BM-28, BM-29, BM-12 against BM-16): the Grid-EYE ±2.5 °C is a typical value with no stated conditions [S25], the Melexis ±1.5 °C is a pixel absolute accuracy for settled isothermal scenes over a stated region [S9], [S26], the D6T ±1.5 °C is a maximum at three Tx/Ta points and ±3.0 °C at a fourth [S14], and the PAF9701C1 figure is a seller claim; ranges and conditions differ from WL-16's 0 to 80 °C (pilot WL-05 is ±3 °C over 0 to 100 °C), so the figures are shown side by side but not restated. A typical value is not a limit, so BM-16 (a limit target) is not "parity" with BM-02.
+- Power (BM-03, BM-06, BM-08, BM-25 against BM-19): competitor values include the thermopile die and are derived from supply current at an unstated frame rate; WL-10 excludes the sensor die [A2]. Sleep power (BM-20) now has two competitor figures, BM-24 (0.66 mW, normal sleep, output not possible) and BM-26 (6.6 µW, frame lost); neither states data retention, whereas BM-20 keeps state, so they are not like for like [S25], [S26].
+- NETD (BM-05, BM-07, BM-10, BM-22, BM-23, BM-27, BM-30 against BM-17): the pixel populations differ (Grid-EYE centre 4 pixels, Melexis all-pixel averages) [A7]; vendor values are at 1, 2 or 10 Hz and some are labelled "estimated" [S4]; the 10 frames/s restatement is first order [A3] and ignores resolution (32x24 pixels, each smaller) and optics. BM-23 is consistent with BM-22: 0.05 K at 1 frame/s restates to 0.158 K against 0.16 K stated at 10 frames/s. BM-30 states no sampling rate and is not restated. BM-17 is a production target; the pilot die has no front end (WL-06 note).
+- MLX90641, HTPA16x16d and HTPA32x32d rows are not benchmarked: not scored, or the source was a third-party listing (see `competitors.md` Gaps and conflicts).
 - Prices (BM-04, BM-09, BM-21) are distributor listings against a modelled ASP; volume and date differ, so no ratio is formed.
 
 ## Sources
 
-- [S1] Panasonic Industry Europe, "IR Thermopile Array Sensor - Grid-EYE" product page, undated, https://industry.panasonic.eu/products/components/sensors/ir-thermophile-array-sensor-grid-eye (accessed 2026-12-14)
-- [S2] SparkFun, "Grid-EYE Infrared Array Breakout - AMG8833 (Qwiic)" SEN-14607, undated, https://www.sparkfun.com/products/14607 (accessed 2026-12-14)
-- [S3] Mouser, "Panasonic Grid-EYE Infrared Array Sensors" listing, undated, https://www.mouser.in/en/new/panasonic/panasonic-grid-eye-infrared-array-sensors/ (accessed 2026-12-14; seen via search summary)
-- [S4] Heimann Sensor, "Overview HTPA8x8d Rev3", undated, mirror at https://azimp.ru/upload/pdf-static/Heimann Sensor/matrix/Overview-HTPA8x8d_Rev3.pdf (accessed 2026-12-14; seen via search summary)
-- [S8] Melexis, MLX90640 product page and flyer, undated, https://melexis.com/mlx90640 (accessed 2026-12-14; seen via search summary)
-- [S9] Melexis, MLX90640 datasheet copy, undated, https://cdn.sparkfun.com/assets/3/1/c/6/f/MLX90640-Datasheet.pdf (accessed 2026-12-14; seen via search summary)
-- [S13] Melexis, "Melexis Redefines Thermographic Sensing with the MLX90642 32x24 IR Array", 10 April 2025, https://www.melexis.com/en/news/2025/10apr2025-melexis-redefines-thermographic-sensing-with-the-mlx90642-32x24-ir-array (accessed 2026-12-14; seen via search summary)
-- [S14] Omron, "D6T MEMS thermal sensor application note A284-E1", 2013, https://components.omron.com/eu-en/ds_related_pdf/A284-E1.pdf (accessed 2026-12-14; seen via search summary)
+- [S4] Heimann Sensor GmbH, "HTPA8x8d Infrared Thermopile Array Sensor" overview, Rev.03 of 15.02.2016, https://azimp.ru/upload/pdf-static/Heimann%20Sensor/matrix/Overview-HTPA8x8d_Rev3.pdf (accessed 2026-12-15; third-party mirror, vendor URL returned 404)
+- [S9] Melexis, "MLX90640 32x24 IR array Datasheet", Revision 11, 3 August 2018, https://cdn.sparkfun.com/assets/3/1/c/6/f/MLX90640-Datasheet.pdf (accessed 2026-12-15; Melexis document hosted by SparkFun)
+- [S14] Omron Electronic Components, "D6T Series MEMS Thermal IR Sensor" (two-page brochure), printed 5/2013, https://www.farnell.com/datasheets/1788363.pdf (accessed 2026-12-15; Farnell-hosted copy of the Omron document)
 - [S15] Hackster.io, "Pesky Products' PAF9701C1 Breakout", undated, https://www.hackster.io/news/pesky-products-paf9701c1-breakout-is-a-cheap-energy-efficient-introduction-to-thermal-imaging-b3db19dbec18 (accessed 2026-12-14)
 - [S20] DigiKey, "AMG8833 Panasonic Grid-EYE" listing, undated, https://www.digikey.com/en/products/detail/panasonic-electronic-components/AMG8833/22230191 (accessed 2026-12-15; seen via search summary)
 - [S21] DigiKey, "MLX90640ESF-BAB-000-SP" listing, undated, https://www.digikey.com/en/products/detail/melexis-technologies-nv/MLX90640ESF-BAB-000-SP/8638466 (accessed 2026-12-15; seen via search summary)
-- [S23] Milesight, "VS350/VS351 Datasheet V1.0", undated, https://www.m2mgermany.de/shop/media/webshop_dl/Milesight/7480_VS351%20Datasheet%20V1.0.pdf (accessed 2026-12-15; seen via search summary)
-- [S24] Farnell UK, "D6T-32L-01A Omron MEMS thermal sensor" listing, undated, https://uk.farnell.com/omron/d6t-32l-01a/mems-thermal-sensor-0-to-200deg/dp/3406468 (accessed 2026-12-15; seen via search summary)
+- [S23] Milesight, "VS350 Datasheet" covering the VS351, undated (file name V1.0), https://www.m2mgermany.de/shop/media/webshop_dl/Milesight/7480_VS351%20Datasheet%20V1.0.pdf (accessed 2026-12-15; distributor-hosted copy of the Milesight document)
+- [S25] Panasonic Industry, "Infrared Array Sensor Grid-EYE, Surface Mount Type, AMG88xx (High performance type)" datasheet, characteristics dated 10 February 2023, legal pages 10 May 2024, https://industrial.panasonic.com/cdbs/www-data/pdf/ADI8000/ADI8000C66.pdf (accessed 2026-12-15; vendor-hosted)
+- [S26] Melexis, "MLX90642 32x24 InfraRed (IR) array Datasheet", Datasheet Rev 003, 19 March 2025, https://www.melexis.com/-/media/files/documents/datasheets/mlx90642-datasheet-melexis.pdf (accessed 2026-12-15; vendor-hosted)
 
 ## Assumptions
 
-- [A1] Normalized equals the selectable sensor output rate of 10 frames/s [S1], the same unit as WL-04 (frames processed per second); the sensor outputs frames but does no analytics, so this only shows the rate is available.
-- [A2] Power (mW) is supply voltage times current: 3.3 V x 4.5 mA = 14.85 mW rounded to 15 [S2]; 3.3 V x 4 mA = 13.2 mW [S4]; 3.3 V x 23 mA = 75.9 mW upper bound [S9]. Frame rate and conditions are unstated and the sensor die is included, so not comparable with WL-10.
-- [A3] NETD restated to 10 frames/s as NETD x sqrt(10 Hz / vendor frame rate), assuming noise bandwidth scales with frame rate: 0.1 K x sqrt(10 / 1) = 0.316 K; 0.065 K x sqrt(10 / 2) = 0.145 K. First order only, pixel size and optics not corrected; confidence Low.
+- [A1] Normalized equals the selectable sensor output rate of 10 frames/s [S25], the same unit as WL-04 (frames processed per second); the sensor outputs frames but does no analytics, so this only shows the rate is available.
+- [A2] Power (mW) is supply voltage times current: 3.3 V x 4.5 mA = 14.85 mW rounded to 15 [S25]; 3.3 V x 4 mA = 13.2 mW [S4]; 3.3 V x 20 mA typ = 66 mW and 3.3 V x 25 mA max = 82.5 mW [S9]; 3.3 V x 28 mA typ = 92.4 mW [S26]. Sleep: 3.3 V x 0.2 mA = 0.66 mW [S25]; 3.3 V x 2 µA = 6.6 µW [S26]. Frame rate and conditions are mostly unstated and the sensor die is included, so not comparable with WL-10 or WL-11.
+- [A3] NETD restated to 10 frames/s as NETD x sqrt(10 Hz / vendor frame rate), assuming noise bandwidth scales with frame rate: 0.1 K x sqrt(10 / 1) = 0.316 K [S4]; 0.14 K x sqrt(10 / 1) = 0.443 K and 0.25 K x sqrt(10 / 1) = 0.791 K [S9]; 0.08 K x sqrt(10 / 2) = 0.179 K [S26]; 0.05 K x sqrt(10 / 1) = 0.158 K and 0.16 K at 10 frames/s unscaled [S25]. First order only, pixel size and optics not corrected; scaled rows are Low or Medium as stated in Method.
 - [A4] Normalized price equals the listed distributor price at the stated quantity, no currency or date adjustment.
+- [A5] Unit `degC` is a temperature accuracy in degrees Celsius, unit `K` is NETD in kelvin (a 0.14 °C NETD is 0.14 K), and `uW`, `mW`, `uA` and `mA` are microwatts, milliwatts, microamperes and milliamperes as in the lint vocabulary.
 - [A6] OURS Normalized values restate the target in the basis unit (10 frames/s unchanged; 20 uW = 0.02 mW by `normalize.py convert`), no scaling.
-- [A5] Unit `degC` is a temperature accuracy in degrees Celsius, unit `K` is NETD in kelvin, and `uW` and `mW` are microwatts and milliwatts as in the lint vocabulary.
+- [A7] Pixel population behind NETD: Grid-EYE gives the 4 centre pixels at 10 and 1 frames/s [S25], which is the quietest region of the array and probably better than an all-pixel average; the Melexis figures are all-pixel averages (Tables 14 and 21), and the headline figures (0.1 K, 65 mK) are best-case minima that are not used [S9], [S26]. Basis choice for the scorecard: use the datasheet's stated typical or average value at the best-listed variant, and flag Grid-EYE as a centre-pixel best case. An all-pixel Grid-EYE value is not published.
 
 ## Revision history
 
@@ -94,3 +102,4 @@ Project: lir · Segment: edge (low-resolution thermopile sensing, commercial) ·
 | 1.0 | 2026-12-15 | gate-reviewer | Approved for G1 |
 | 1.1 | 2026-12-15 | competitive-analyst | OURS accuracy row BM-16 moved from pilot WL-05 (±3 °C) to production WL-16 (±2.5 °C, parity with Grid-EYE) |
 | 2.0 | 2026-12-15 | gate-reviewer; change control accepted by user | Approved for G2 |
+| 2.1 | 2026-12-15 | competitive-analyst | ECO-001, from `docs/research/datasheet-verification-2026-12-15.md`: BM-01 to BM-03, BM-05 to BM-08, BM-10, BM-11, BM-13 corrected from vendor datasheets; BM-22 to BM-31 added (Grid-EYE NETD and sleep, MLX90640 BAB and pixel accuracy, MLX90642 power, sleep and accuracy, D6T NETD, VS351 single-person rate); NETD pixel basis [A7]; "parity" wording removed |

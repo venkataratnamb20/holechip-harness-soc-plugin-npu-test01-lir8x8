@@ -12,6 +12,8 @@ runs/
 *.vcd
 *.fst
 *.fsdb
+# Downloaded third-party datasheets (fetch_sources.py); cite the URL instead
+sources-cache/
 # Never commit PDK installs or foundry data under NDA
 pdk/
 *.nda.*

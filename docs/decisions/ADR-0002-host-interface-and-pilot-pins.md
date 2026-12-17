@@ -108,7 +108,7 @@ The deciding criteria are drop-in compatibility (MR-005) at a readout time with 
 ## Assumptions
 
 - [A1] No clock stretching by the device; the register file answers within one SCL low phase.
-- [A2] The reference part's alternate address is 0x68, and its pixel format is 12-bit signed with 0.25 °C per LSB, as commonly documented. To be confirmed against the Panasonic datasheet before S5.
+- [A2] The reference part's alternate address is 0x68, and its pixel format is 12-bit signed with 0.25 °C per LSB, as commonly documented. To be confirmed against the Panasonic datasheet before S5. Partly confirmed on 2026-12-15, see the revision note below.
 - [A3] SPI mode 0 is supported by the common SPI NOR flashes and SPI ADCs that the carrier design will pick from.
 
 - [A4] An 8-bit pointer spans the 256-byte map above; wrap-around lets a host read from 0x7C through the frame in one transaction.
@@ -121,3 +121,8 @@ The deciding criteria are drop-in compatibility (MR-005) at a readout time with 
 - [S4] Adafruit AMG88xx Arduino driver, `Adafruit_AMG88xx.h`, accessed 2026-12-15: `#define AMG88xx_ADDRESS (0x69)`; `AMG88xx_PIXEL_OFFSET = 0x80`. https://github.com/adafruit/Adafruit_AMG88xx/blob/master/Adafruit_AMG88xx.h
 - [S5] `docs/product-research/requirements/ppa-budget.md` (LIR-PR-PPA-BUDGET): register-file tree (216 of 320 bits), Frame cycles assumption A8 (32-bit flash command and address, 24 SPI clocks per pixel), production pad count A16 (74 pads including TEST and analog test bus, 75 µm pitch), host readout headroom 1390 µs.
 - [S6] JEDEC JESD216 serial flash discoverable parameters lists the 0x03 read instruction with 3-byte addressing as the basic read supported by SPI NOR flash; https://www.jedec.org/standards-documents/docs/jesd216b
+- [S7] Panasonic Industry, "Infrared Array Sensor Grid-EYE, Surface Mount Type, AMG88xx (High performance type)", characteristics pages dated 10-Feb-23, https://industrial.panasonic.com/cdbs/www-data/pdf/ADI8000/ADI8000C66.pdf, accessed 2026-12-15, as verified in `docs/research/datasheet-verification-2026-12-15.md`: 7-bit address 1101000 (0x68) with AD_SELECT to GND and 1101001 (0x69) with AD_SELECT to VDD (p4); temperature output resolution 0.25 °C (p2); no register map.
+
+## Revision notes
+
+- 2026-12-15, ECO-001 (ADR-0006), chief-architect. Status stays Accepted; the decision is unchanged. [A2] is checked against the reference datasheet [S7]: the alternate address 0x68 (AD_SELECT to GND, with 0x69 for AD_SELECT to VDD) and the 0.25 °C LSB are confirmed. The 12-bit pixel width, the frame register 0x80 and the byte order are not stated in that datasheet, which has no register map, nor is the INT terminal's function; they still rest on the open driver [S4] and stay open under RISK-017 until the Panasonic reference specification is read (before S5). The "How to revisit" trigger on different address values has not fired.

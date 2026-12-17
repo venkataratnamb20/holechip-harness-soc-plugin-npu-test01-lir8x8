@@ -1,0 +1,48 @@
+# Competitor datasheets to download for LIR (RISK-017). Review every URL, then run:
+#   python3 <plugin>/skills/datasheet-mining/scripts/fetch_sources.py fetch docs/research/sources-to-fetch.toml --dry-run
+#   python3 <plugin>/skills/datasheet-mining/scripts/fetch_sources.py fetch docs/research/sources-to-fetch.toml --out sources-cache
+# Downloads land in sources-cache/<id>/<date>/ (git-ignored); cite the vendor URL, not the copy.
+
+[[source]]
+id = "panasonic-amg88xx"
+url = "https://industrial.panasonic.com/cdbs/www-data/pdf/ADI8000/ADI8000C66.pdf"
+kind = "pdf"
+cites = "COMP-panasonic-grid-eye-amg8833"
+
+[[source]]
+id = "melexis-mlx90640"
+url = "https://cdn.sparkfun.com/assets/3/1/c/6/f/MLX90640-Datasheet.pdf"
+kind = "pdf"
+cites = "COMP-melexis-mlx90640"
+
+[[source]]
+id = "melexis-mlx90641"
+url = "https://www.melexis.com/-/media/files/documents/datasheets/mlx90641-datasheet-melexis.pdf"
+kind = "pdf"
+cites = "COMP-melexis-mlx90641"
+
+[[source]]
+id = "melexis-mlx90642"
+url = "https://www.melexis.com/-/media/files/documents/datasheets/mlx90642-datasheet-melexis.pdf"
+kind = "pdf"
+cites = "COMP-melexis-mlx90642"
+
+[[source]]
+id = "omron-d6t"
+# Omron site answered 403 on 2026-12-15; Farnell-hosted Omron datasheet instead
+url = "https://www.farnell.com/datasheets/1788363.pdf"
+kind = "pdf"
+cites = "COMP-omron-d6t-44l-06"
+
+[[source]]
+id = "milesight-vs351"
+url = "https://www.m2mgermany.de/shop/media/webshop_dl/Milesight/7480_VS351%20Datasheet%20V1.0.pdf"
+kind = "pdf"
+cites = "COMP-milesight-vs351"
+
+[[source]]
+id = "heimann-htpa8x8d"
+# heimannsensor.com URL answered 404 on 2026-12-15; third-party mirror of the vendor overview Rev3
+url = "https://azimp.ru/upload/pdf-static/Heimann%20Sensor/matrix/Overview-HTPA8x8d_Rev3.pdf"
+kind = "pdf"
+cites = "COMP-heimann-sensor-htpa8x8d"

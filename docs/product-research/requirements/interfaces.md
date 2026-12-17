@@ -2,7 +2,7 @@
 
 | Document | Version | Status | Date | Owner |
 | --- | --- | --- | --- | --- |
-| LIR-PR-INTERFACES | 1.0 | Approved | 2026-12-15 | requirements-engineer |
+| LIR-PR-INTERFACES | 1.1 | Draft | 2026-12-15 | requirements-engineer |
 
 **Product:** LIR, an eight-by-eight thermopile-array sensor SoC (kind SoC, not an NPU)
 **Accountable:** chief-architect
@@ -49,7 +49,7 @@ Shared by pilot and production; the 8-bit pointer spans 256 bytes and wraps from
 | 0x7C to 0x7F | Results: presence, count, alarm, hottest-pixel index | 4 bytes [S3] |
 | 0x80 to 0xFF | Frame: 64 pixels of 16 bits, low byte first, pixel 0 at 0x80, signed with 0.25 °C per LSB; writes replace the ADC input in raw-frame injection mode | 128 bytes [S3] |
 
-Pixel offset 0x80 and address 0x69 follow the open driver of the reference part [S7].
+Pixel offset 0x80 and address 0x69 follow the open driver of the reference part [S7]. The reference datasheet confirms the address pair, 0x68 with AD_SELECT to GND and 0x69 with AD_SELECT to VDD, and the 0.25 °C output resolution [S9]. It has no register map, so the 12-bit pixel width, the frame register 0x80 and the byte order of the reference part still rest on the driver only and stay open (RISK-017).
 
 ### Pin map
 
@@ -86,7 +86,7 @@ Count: 4 of 8 dedicated inputs, 8 of 8 dedicated outputs and 1 of 8 bidirectiona
 | Item | Owner | Due gate | Risk |
 | --- | --- | --- | --- |
 | Analog electrical interface to the partner thermopile die (pad pitch, signal levels, reference) has no budget row | chief-architect | G3 | RISK-010 |
-| Alternate address 0x68 and the pixel format are taken from common documentation; confirm against the Panasonic Grid-EYE datasheet before S5 | chief-architect | S5 | RISK-017 |
+| Reference part's 12-bit pixel width, frame register 0x80, byte order and INT pin function are not in the Panasonic Grid-EYE datasheet [S9]; confirm from the Panasonic reference specification before S5. Addresses 0x68 and 0x69 and the 0.25 °C LSB were confirmed on 2026-12-15 under ECO-001 | chief-architect | S5 | RISK-017 |
 | ADC part and flash part are chosen at the carrier-board design | cad-engineer | G8 | RISK-008 |
 
 Closed by ADR-0002 (Accepted): I2C addresses, register map, SPI mode 0, flash read command, production test pads and pilot pin numbering.
@@ -102,10 +102,11 @@ Closed by ADR-0002 (Accepted): I2C addresses, register map, SPI mode 0, flash re
 
 - [S7] Adafruit AMG88xx Arduino driver, `Adafruit_AMG88xx.h`, accessed 2026-12-15 (as cited in ADR-0002): address 0x69, pixel offset 0x80. https://github.com/adafruit/Adafruit_AMG88xx/blob/master/Adafruit_AMG88xx.h
 - [S8] JEDEC JESD216 serial flash discoverable parameters (as cited in ADR-0002): READ 0x03 with 3-byte addressing. https://www.jedec.org/standards-documents/docs/jesd216b
+- [S9] Panasonic Industry, "Infrared Array Sensor Grid-EYE, Surface Mount Type, AMG88xx (High performance type)", characteristics pages dated 10-Feb-23, https://industrial.panasonic.com/cdbs/www-data/pdf/ADI8000/ADI8000C66.pdf, accessed 2026-12-15 (as verified in `docs/research/datasheet-verification-2026-12-15.md`): 7-bit address 1101000 (0x68) with AD_SELECT to GND and 1101001 (0x69) with AD_SELECT to VDD, p4; temperature output resolution 0.25 °C, p2; no register map; INT terminal without a described function.
 
 ## Assumptions
 
-- [A1] The alternate address 0x68 and the 0.25 °C pixel LSB follow ADR-0002 assumption A2, to be confirmed against the reference datasheet.
+- [A1] The 12-bit pixel width, frame register 0x80 and byte order of the reference part follow ADR-0002 assumption A2 and the open driver [S7]; they are not in the reference datasheet [S9] and stay unconfirmed (RISK-017). The alternate address 0x68 and the 0.25 °C pixel LSB of the same assumption are now confirmed by [S9].
 
 ## Revision history
 
@@ -115,3 +116,4 @@ Closed by ADR-0002 (Accepted): I2C addresses, register map, SPI mode 0, flash re
 | 0.2 | 2026-12-15 | requirements-engineer | ADR-0002 Accepted: addresses, register map, SPI mode 0, flash READ 0x03, production test pads and fixed pin numbering added; open items closed |
 | 0.3 | 2026-12-15 | requirements-engineer | Review fix: address and pixel-format confirmation linked to RISK-017 |
 | 1.0 | 2026-12-15 | gate-reviewer; change control accepted by user | Approved for G2 |
+| 1.1 | 2026-12-15 | chief-architect | ECO-001 (ADR-0006): reference-part addresses 0x68 and 0x69 and 0.25 °C LSB confirmed from the Panasonic datasheet [S9]; open item narrowed to the 12-bit width, register 0x80, byte order and INT function (RISK-017); [A1] revised. No interface value changed |

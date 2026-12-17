@@ -31,14 +31,14 @@
       "mode": "review",
       "decided_at": "2026-12-15T11:48:00Z",
       "record": ".npu/gates/G1.json",
-      "frozen_digest": "6cd2d6a5d5671861541a39f14542970c2ad1fa48d692630f2bc4433464373f39"
+      "frozen_digest": "72a1d2146a0004604c7cc629cb0e9280d27be80a4e9e8febc24ed8231afd2ed4"
     },
     "G2": {
       "status": "passed",
       "mode": "review",
       "decided_at": "2026-12-15T12:28:14Z",
       "record": ".npu/gates/G2.json",
-      "frozen_digest": "f7a27fe5311ea1e4b0e22a3dc95ca599d326abf1a572dc58e652e5a1a69e047a"
+      "frozen_digest": "b984a5bc86e846a092e7e049a6f9ad04b692889c1dfa3d1a75ab6f440295e8bd"
     },
     "G3": {
       "status": "open",
@@ -105,5 +105,24 @@
     "docs/product-research/concept/mrd.md",
     "docs/product-research/**"
   ],
-  "eco": []
+  "eco": [
+    {
+      "id": "ECO-001",
+      "paths": [
+        "docs/product-research/competition/competitors.md",
+        "docs/product-research/competition/benchmarks.md",
+        "docs/product-research/competition/scorecard.md",
+        "docs/product-research/competition/competitive-brief.md",
+        "docs/product-research/concept/mrd.md",
+        "docs/product-research/concept/business-case.md",
+        "docs/product-research/requirements/target-spec-sheet.md",
+        "docs/product-research/requirements/interfaces.md",
+        "docs/product-research/requirements/srs.md",
+        "docs/product-research/requirements/prd.md",
+        "docs/product-research/requirements/traceability.md"
+      ],
+      "status": "closed",
+      "reason": "Correct G2-frozen competitor figures against vendor datasheets downloaded 2026-12-15 (docs/research/datasheet-verification-2026-12-15.md): Grid-EYE NETD, MLX90640/90642 NETD/accuracy/power, D6T accuracy, VS351 detection/PIR; rescore; fix SPEC-008/009 parity wording, differentiator 2 wording, MRD stale 4.80; close confirmed RISK-017 items (0x68/0x69, 0.25 C)"
+    }
+  ]
 }
